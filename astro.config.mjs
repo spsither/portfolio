@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 
 	site: 'https://spsither.github.io',
-  	base: '/portfolio',
+  	base: '/',
 	markdown: {
 		// Near-monochrome syntax highlighting that follows light/dark mode
 		shikiConfig: {
