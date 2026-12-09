@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const experience = [
+	{ years: '2024 — Now', role: 'Senior Product Designer', org: 'Studio Name' },
+	{ years: '2021 — 2024', role: 'Product Designer', org: 'Fintech Company' },
+	{ years: '2019 — 2021', role: 'Graphic Designer', org: 'Branding Agency' },
+	{ years: '2015 — 2019', role: 'BFA, Communication Design', org: 'Art School' },
+];
+
+const principles = [
+	{ title: 'Clarity over cleverness', text: 'Every element earns its place. If it doesn’t help someone understand or act, it goes.' },
+	{ title: 'Systems, not screens', text: 'Consistent tokens and components make products faster to build and easier to trust.' },
+	{ title: 'Craft in the details', text: 'Spacing, rhythm and type are where good design becomes great design.' },
+];
+---
+
+<Layout title="About">
+	<section class="container about">
+		<div class="about__intro">
+			<p class="eyebrow">About</p>
+			<h1 class="h1">
+				Hi, I’m {site.name.split(' ')[0]}. I design things that feel <span class="serif">obvious</span> in hindsight.
+			</h1>
+		</div>
+		<div class="about__body">
+			<p class="lead">
+				I’m a {site.role.toLowerCase()} working across product interfaces, brand identity and print. {site.location}.
+			</p>
+			<p class="muted">
+				My process blends research and intuition: I start by understanding people and constraints, then move fast through sketches,
+				prototypes and iterations until the solution feels inevitable. I care deeply about typography, accessibility and the
+				small interactions that make products a joy to use.
+			</p>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2 class="eyebrow section-label">Principles</h2>
+		<div class="principles">
+			{
+				principles.map((p, i) => (
+					<div class="principle" data-reveal>
+						<span class="principle__num">{String(i + 1).padStart(2, '0')}</span>
+						<h3 class="h3">{p.title}</h3>
+						<p class="muted">{p.text}</p>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2 class="eyebrow section-label">Experience</h2>
+		<ul class="timeline">
+			{
+				experience.map((e) => (
+					<li data-reveal>
+						<span class="muted">{e.years}</span>
+						<span>{e.role}</span>
+						<span class="muted">{e.org}</span>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Layout>
+
+<style>
+	.about {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		gap: var(--space-8);
+		align-items: end;
+		padding-block: var(--space-9) var(--space-6);
+	}
+	.about .h1 {
+		margin-top: var(--space-3);
+	}
+	.about__body > * + * {
+		margin-top: var(--space-4);
+	}
+	@media (max-width: 900px) {
+		.about {
+			grid-template-columns: 1fr;
+			gap: var(--space-6);
+		}
+	}
+	.section-label {
+		padding-bottom: var(--space-4);
+		margin-bottom: var(--space-6);
+		border-bottom: 1px solid var(--color-line);
+	}
+	.principles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: var(--grid-gap);
+	}
+	.principle {
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-line);
+	}
+	.principle__num {
+		display: block;
+		margin-bottom: var(--space-6);
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		color: var(--color-accent);
+	}
+	.principle p {
+		margin-top: var(--space-2);
+	}
+	.timeline {
+		list-style: none;
+		padding: 0;
+	}
+	.timeline li {
+		display: grid;
+		grid-template-columns: 1fr 2fr 1.5fr;
+		gap: var(--space-4);
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--color-line);
+	}
+	@media (max-width: 640px) {
+		.timeline li {
+			grid-template-columns: 1fr;
+			gap: var(--space-1);
+		}
+	}
+</style>

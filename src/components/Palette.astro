@@ -1,0 +1,72 @@
+---
+interface Props {
+	colors: { name: string; hex: string }[];
+}
+const { colors } = Astro.props;
+
+/** Pick black or white text depending on swatch luminance */
+function textOn(hex: string) {
+	const h = hex.replace('#', '');
+	const full = h.length === 3 ? [...h].map((c) => c + c).join('') : h;
+	const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255);
+	const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	return lum > 0.55 ? '#111' : '#fff';
+}
+---
+
+{
+	colors.length > 0 && (
+		<section class="palette" aria-label="Colour palette" data-reveal>
+			{colors.map((c, i) => (
+				<div class="swatch" style={`--swatch: ${c.hex}; --swatch-ink: ${textOn(c.hex)}; --i: ${i}`}>
+					<span class="swatch__name">{c.name}</span>
+					<span class="swatch__hex">{c.hex.toUpperCase()}</span>
+				</div>
+			))}
+		</section>
+	)
+}
+
+<style>
+	.palette {
+		display: flex;
+		height: clamp(220px, 32vw, 380px);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+	.swatch {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: var(--space-4);
+		background: var(--swatch);
+		color: var(--swatch-ink);
+		transition: flex var(--duration-base) var(--ease-out);
+	}
+	.swatch:first-child {
+		flex: 2.2;
+	}
+	.palette:hover .swatch:hover {
+		flex: 2.6;
+	}
+	.swatch__name {
+		font-weight: 600;
+		font-size: var(--step--1);
+	}
+	.swatch__hex {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		opacity: 0.75;
+	}
+	@media (max-width: 640px) {
+		.palette {
+			flex-direction: column;
+			height: auto;
+		}
+		.swatch,
+		.swatch:first-child {
+			min-height: 72px;
+		}
+	}
+</style>

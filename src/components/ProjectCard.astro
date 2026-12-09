@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	index?: number;
+	/** 'large' spans the full grid width */
+	size?: 'default' | 'large';
+}
+
+const { project, index, size = 'default' } = Astro.props;
+const { title, summary, cover, coverAlt, disciplines, date, accent } = project.data;
+---
+
+<article class:list={['card', `card--${size}`]} data-reveal data-disciplines={disciplines.join('|')} style={`--card-accent: ${accent}`}>
+	<a href={`/work/${project.id}`} class="card__link">
+		<div class="card__media">
+			<Image
+				src={cover}
+				alt={coverAlt}
+				widths={[480, 800, 1200, 1600]}
+				sizes={size === 'large' ? '(min-width: 1320px) 1240px, 100vw' : '(min-width: 900px) 50vw, 100vw'}
+				loading={index !== undefined && index < 2 ? 'eager' : 'lazy'}
+			/>
+			<span class="card__view" aria-hidden="true">View case ↗</span>
+		</div>
+		<div class="card__body">
+			<div class="card__heading">
+				{index !== undefined && <span class="card__index">{String(index + 1).padStart(2, '0')}</span>}
+				<h3 class="h3">{title}</h3>
+				<span class="card__year muted">{date.getFullYear()}</span>
+			</div>
+			<p class="card__summary muted">{summary}</p>
+			<ul class="card__tags">
+				{disciplines.map((d) => <li class="tag">{d}</li>)}
+			</ul>
+		</div>
+	</a>
+</article>
+
+<style>
+	.card--large {
+		grid-column: 1 / -1;
+	}
+	.card__link {
+		display: block;
+	}
+	.card__media {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-2);
+		aspect-ratio: 4 / 3;
+	}
+	.card--large .card__media {
+		aspect-ratio: 16 / 8;
+	}
+	.card__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform var(--duration-slow) var(--ease-out);
+	}
+	.card__link:hover img {
+		transform: scale(1.035);
+	}
+	.card__view {
+		position: absolute;
+		left: var(--space-4);
+		bottom: var(--space-4);
+		padding: 0.5em 1em;
+		border-radius: var(--radius-pill);
+		background: var(--card-accent);
+		color: #fff;
+		font-size: var(--step--1);
+		font-weight: 500;
+		opacity: 0;
+		transform: translateY(8px);
+		transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+	}
+	.card__link:hover .card__view,
+	.card__link:focus-visible .card__view {
+		opacity: 1;
+		transform: none;
+	}
+	.card__body {
+		padding-top: var(--space-4);
+	}
+	.card__heading {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-3);
+	}
+	.card__index {
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		color: var(--card-accent);
+	}
+	.card__year {
+		margin-left: auto;
+		font-size: var(--step--1);
+		font-variant-numeric: tabular-nums;
+	}
+	.card__summary {
+		margin-top: var(--space-1);
+		max-width: 52ch;
+	}
+	.card__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+		padding: 0;
+		list-style: none;
+	}
+</style>

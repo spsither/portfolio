@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Metrics from '../../components/Metrics.astro';
+import Palette from '../../components/Palette.astro';
+import Gallery from '../../components/Gallery.astro';
+import MediaEmbed from '../../components/MediaEmbed.astro';
+import { getProjects } from '../../lib/projects';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project, i) => ({
+		params: { id: project.id },
+		props: { project, next: projects[(i + 1) % projects.length] },
+	}));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+
+const meta = [
+	{ label: 'Client', value: d.client },
+	{ label: 'Role', value: d.role },
+	{ label: 'Timeline', value: d.timeline },
+	{ label: 'Tools', value: d.tools.join(', ') },
+].filter((m) => m.value);
+---
+
+<Layout title={d.title} description={d.summary} accent={d.accent}>
+	<article class:list={['project', `project--${d.layout}`]}>
+		<!-- Header -->
+		<header class="container project__header">
+			<a href="/work" class="back link muted">← All work</a>
+			<p class="eyebrow project__eyebrow">{d.disciplines.join(' · ')} — {d.date.getFullYear()}</p>
+			<h1 class="h1 project__title">{d.title}</h1>
+			<p class="lead">{d.summary}</p>
+			{
+				meta.length > 0 && (
+					<dl class="meta">
+						{meta.map((m) => (
+							<div>
+								<dt class="eyebrow">{m.label}</dt>
+								<dd>{m.value}</dd>
+							</div>
+						))}
+					</dl>
+				)
+			}
+		</header>
+
+		<!-- Cover -->
+		<div class:list={['project__cover', d.layout === 'showcase' ? 'bleed' : 'container']}>
+			<div class="cover-frame">
+				<Image src={d.cover} alt={d.coverAlt} widths={[800, 1200, 1800, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+			</div>
+		</div>
+
+		{
+			d.layout === 'case-study' && (
+				<>
+					<div class="container block">
+						<Metrics items={d.metrics} />
+					</div>
+					<div class="container block">
+						<div class="prose">
+							<Content />
+						</div>
+					</div>
+					{(d.video || d.embed) && (
+						<div class="container block">
+							<MediaEmbed video={d.video} embed={d.embed} />
+						</div>
+					)}
+					<div class="container block">
+						<Gallery items={d.gallery} />
+					</div>
+				</>
+			)
+		}
+
+		{
+			d.layout === 'showcase' && (
+				<>
+					<div class="container block">
+						<Palette colors={d.palette} />
+					</div>
+					<div class="container block">
+						<Gallery items={d.gallery} />
+					</div>
+					{(d.video || d.embed) && (
+						<div class="container block">
+							<MediaEmbed video={d.video} embed={d.embed} />
+						</div>
+					)}
+					<div class="container block">
+						<div class="prose">
+							<Content />
+						</div>
+					</div>
+					<div class="container block">
+						<Metrics items={d.metrics} />
+					</div>
+				</>
+			)
+		}
+
+		{
+			d.layout === 'gallery' && (
+				<>
+					<div class="container block">
+						<Gallery items={d.gallery} variant="masonry" />
+					</div>
+					{(d.video || d.embed) && (
+						<div class="container block">
+							<MediaEmbed video={d.video} embed={d.embed} />
+						</div>
+					)}
+					<div class="container block">
+						<div class="prose">
+							<Content />
+						</div>
+					</div>
+				</>
+			)
+		}
+	</article>
+
+	<!-- Next project -->
+	{
+		next && next.id !== project.id && (
+			<nav class="container next" aria-label="Next project">
+				<a href={`/work/${next.id}`} class="next__link" style={`--next-accent: ${next.data.accent}`}>
+					<span class="eyebrow">Next project</span>
+					<span class="h2 next__title">
+						{next.data.title} <span aria-hidden="true">→</span>
+					</span>
+					<div class="next__thumb">
+						<Image src={next.data.cover} alt="" widths={[400, 800]} sizes="320px" />
+					</div>
+				</a>
+			</nav>
+		)
+	}
+</Layout>
+
+<style>
+	.project__header {
+		padding-block: var(--space-7) var(--space-7);
+	}
+	.back {
+		display: inline-block;
+		margin-bottom: var(--space-7);
+		font-size: var(--step--1);
+	}
+	.project__eyebrow {
+		color: var(--color-accent);
+	}
+	.project__title {
+		margin-top: var(--space-3);
+		max-width: 20ch;
+	}
+	.project__header .lead {
+		margin-top: var(--space-4);
+		max-width: 56ch;
+	}
+	.meta {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		gap: var(--space-5);
+		margin-top: var(--space-7);
+		padding-top: var(--space-5);
+		border-top: 1px solid var(--color-line);
+	}
+	.meta dd {
+		margin-top: var(--space-1);
+		font-size: var(--step--1);
+	}
+
+	.cover-frame {
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-2);
+	}
+	.cover-frame img {
+		width: 100%;
+		height: auto;
+	}
+	.bleed .cover-frame {
+		border-radius: 0;
+	}
+	.bleed .cover-frame img {
+		max-height: 88vh;
+		object-fit: cover;
+	}
+
+	.block {
+		margin-top: var(--space-9);
+	}
+	.project--gallery .block:first-of-type {
+		margin-top: var(--space-6);
+	}
+	/* The gallery layout leads with the work — hide the duplicate cover */
+	.project--gallery .project__cover {
+		display: none;
+	}
+
+	.next {
+		margin-top: var(--space-10);
+	}
+	.next__link {
+		position: relative;
+		display: grid;
+		gap: var(--space-3);
+		padding-block: var(--space-7);
+		border-top: 1px solid var(--color-line);
+	}
+	.next__title {
+		transition: color var(--duration-base);
+	}
+	.next__link:hover .next__title {
+		color: var(--next-accent);
+	}
+	.next__thumb {
+		position: absolute;
+		right: 0;
+		top: 50%;
+		width: min(320px, 30vw);
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		opacity: 0;
+		transform: translateY(-40%) rotate(-3deg) scale(0.92);
+		transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+		pointer-events: none;
+	}
+	.next__link:hover .next__thumb {
+		opacity: 1;
+		transform: translateY(-50%) rotate(-2deg);
+	}
+	@media (hover: none) {
+		.next__thumb {
+			display: none;
+		}
+	}
+</style>

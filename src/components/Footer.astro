@@ -1,0 +1,72 @@
+---
+import { site } from '../site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+	<div class="container">
+		<div class="footer__cta" data-reveal>
+			<p class="eyebrow">{site.availability}</p>
+			<a href={`mailto:${site.email}`} class="footer__email">
+				Let’s make something <span class="serif">good.</span>
+				<span class="footer__arrow" aria-hidden="true">↗</span>
+			</a>
+		</div>
+		<div class="footer__bottom">
+			<p class="muted">© {year} {site.name}</p>
+			<ul class="footer__socials">
+				{
+					site.socials.map((s) => (
+						<li>
+							<a href={s.href} class="link" target="_blank" rel="noopener noreferrer">
+								{s.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		margin-top: var(--space-9);
+		border-top: 1px solid var(--color-line);
+	}
+	.footer__cta {
+		padding-block: var(--space-9) var(--space-8);
+	}
+	.footer__email {
+		display: inline-block;
+		margin-top: var(--space-4);
+		font-size: var(--step-4);
+		font-weight: 600;
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-tight);
+		text-wrap: balance;
+	}
+	.footer__arrow {
+		display: inline-block;
+		color: var(--color-accent);
+		transition: transform var(--duration-base) var(--ease-out);
+	}
+	.footer__email:hover .footer__arrow {
+		transform: translate(6px, -6px);
+	}
+	.footer__bottom {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+		justify-content: space-between;
+		padding-block: var(--space-5);
+		border-top: 1px solid var(--color-line);
+		font-size: var(--step--1);
+	}
+	.footer__socials {
+		display: flex;
+		gap: var(--space-5);
+		list-style: none;
+		padding: 0;
+	}
+</style>

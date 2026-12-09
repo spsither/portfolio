@@ -1,0 +1,189 @@
+/* Styles for rendered markdown inside project pages */
+
+.prose {
+	max-width: var(--width-prose);
+	color: var(--color-ink-2);
+}
+.prose > * + * {
+	margin-top: var(--space-5);
+}
+.prose h2 {
+	margin-top: var(--space-8);
+	color: var(--color-ink);
+	font-size: var(--step-3);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+}
+.prose h2 + * {
+	margin-top: var(--space-4);
+}
+.prose h3 {
+	margin-top: var(--space-6);
+	color: var(--color-ink);
+	font-size: var(--step-1);
+	font-weight: 600;
+}
+.prose strong {
+	color: var(--color-ink);
+	font-weight: 600;
+}
+.prose a {
+	color: var(--color-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--color-accent);
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1.5px;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.2em;
+}
+.prose li + li {
+	margin-top: var(--space-2);
+}
+.prose li::marker {
+	color: var(--color-accent);
+}
+.prose code {
+	font-family: var(--font-mono);
+	font-size: 0.88em;
+	padding: 0.1em 0.35em;
+	border-radius: var(--radius-sm);
+	background: var(--color-surface-2);
+}
+.prose hr {
+	margin-block: var(--space-8);
+	border: 0;
+	border-top: 1px solid var(--color-line);
+}
+
+/* Pull quote */
+.prose blockquote {
+	margin-block: var(--space-7);
+	padding-left: var(--space-5);
+	border-left: 2px solid var(--color-accent);
+	color: var(--color-ink);
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: var(--step-2);
+	line-height: var(--leading-snug);
+}
+.prose blockquote p + p {
+	margin-top: var(--space-3);
+	font-family: var(--font-sans);
+	font-style: normal;
+	font-size: var(--step--1);
+	color: var(--color-muted);
+}
+
+/* Images: break out of the text column to feel editorial */
+.prose img {
+	width: 100%;
+	border-radius: var(--radius-md);
+	background: var(--color-surface-2);
+}
+.prose p:has(> img:only-child),
+.prose figure {
+	margin-block: var(--space-7);
+}
+.prose figcaption {
+	margin-top: var(--space-2);
+	font-size: var(--step--1);
+	color: var(--color-muted);
+}
+@media (min-width: 1100px) {
+	.prose p:has(> img:only-child),
+	.prose figure,
+	.prose .wide {
+		width: calc(100% + 24vw);
+		max-width: calc(var(--width-max) - 2 * var(--gutter));
+	}
+}
+
+/* Side-by-side image pairs: wrap in <div class="pair"> in markdown */
+.prose .pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--grid-gap);
+	margin-block: var(--space-7);
+}
+.prose .pair > p,
+.prose .pair > p:has(> img:only-child) {
+	margin: 0;
+	width: auto;
+}
+.prose .pair img {
+	height: 100%;
+	object-fit: cover;
+	border: 1px solid var(--color-line);
+}
+@media (min-width: 1100px) {
+	.prose .pair {
+		width: calc(100% + 24vw);
+		max-width: calc(var(--width-max) - 2 * var(--gutter));
+	}
+}
+@media (max-width: 640px) {
+	.prose .pair {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Process steps: wrap an <ol class="steps"> */
+.prose ol.steps {
+	list-style: none;
+	padding: 0;
+	counter-reset: step;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: var(--grid-gap);
+}
+.prose ol.steps li {
+	counter-increment: step;
+	margin: 0;
+	padding: var(--space-5);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	font-size: var(--step--1);
+}
+.prose ol.steps li::before {
+	content: counter(step, decimal-leading-zero);
+	display: block;
+	margin-bottom: var(--space-3);
+	font-family: var(--font-mono);
+	color: var(--color-accent);
+}
+
+/* Tables (e.g. design tokens) */
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--step--1);
+	font-variant-numeric: tabular-nums;
+}
+.prose th {
+	text-align: left;
+	font-family: var(--font-mono);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-wide);
+	font-size: 0.72rem;
+	color: var(--color-muted);
+}
+.prose th,
+.prose td {
+	padding: var(--space-3) var(--space-3) var(--space-3) 0;
+	border-bottom: 1px solid var(--color-line);
+}
+
+/* Callout: <aside class="note"> */
+.prose .note {
+	padding: var(--space-5);
+	border-radius: var(--radius-md);
+	background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
+	border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+	font-size: var(--step--1);
+	color: var(--color-ink);
+}

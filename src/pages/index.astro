@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/projects';
+import { site } from '../site';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const selected = (featured.length ? featured : projects).slice(0, 5);
+
+const services = [
+	{ title: 'Product & UX', items: ['User research', 'Information architecture', 'Prototyping', 'Usability testing'] },
+	{ title: 'Interface Design', items: ['Web & mobile apps', 'Design systems', 'Interaction design', 'Accessibility'] },
+	{ title: 'Visual Identity', items: ['Logo & brand marks', 'Typography', 'Brand guidelines', 'Packaging'] },
+	{ title: 'Graphic Design', items: ['Editorial & print', 'Posters', 'Illustration', 'Motion graphics'] },
+];
+---
+
+<Layout>
+	<section class="hero container">
+		<p class="eyebrow hero__eyebrow">
+			<span class="hero__dot" aria-hidden="true"></span>
+			{site.availability}
+		</p>
+		<h1 class="display hero__title">
+			Designer shaping <span class="serif">clear</span> interfaces &amp; considered brands.
+		</h1>
+		<div class="hero__foot">
+			<p class="lead">{site.description}</p>
+			<div class="hero__actions">
+				<a href="/work" class="button">View work →</a>
+				<a href="/about" class="button button--ghost">About me</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section work" aria-labelledby="selected-work">
+		<header class="section-head">
+			<h2 id="selected-work" class="eyebrow">Selected work</h2>
+			<a href="/work" class="link muted">All projects ({projects.length})</a>
+		</header>
+		<div class="work__grid">
+			{selected.map((project, i) => <ProjectCard project={project} index={i} size={i === 0 ? 'large' : 'default'} />)}
+		</div>
+	</section>
+
+	<section class="container section" aria-labelledby="services">
+		<header class="section-head">
+			<h2 id="services" class="eyebrow">What I do</h2>
+		</header>
+		<div class="services">
+			{
+				services.map((s) => (
+					<div class="service" data-reveal>
+						<h3 class="h3">{s.title}</h3>
+						<ul>
+							{s.items.map((item) => (
+								<li class="muted">{item}</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		padding-block: var(--space-9) var(--space-8);
+	}
+	.hero__eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+	.hero__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #22c55e;
+		box-shadow: 0 0 0 0 rgb(34 197 94 / 0.5);
+		animation: pulse 2.4s infinite;
+	}
+	@keyframes pulse {
+		70% {
+			box-shadow: 0 0 0 8px rgb(34 197 94 / 0);
+		}
+		100% {
+			box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+		}
+	}
+	.hero__title {
+		margin-top: var(--space-5);
+		max-width: 16ch;
+	}
+	.hero__title .serif {
+		color: var(--color-accent);
+	}
+	.hero__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-6);
+		margin-top: var(--space-7);
+	}
+	.hero__actions {
+		display: flex;
+		gap: var(--space-3);
+	}
+
+	.section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		padding-bottom: var(--space-4);
+		margin-bottom: var(--space-6);
+		border-bottom: 1px solid var(--color-line);
+		font-size: var(--step--1);
+	}
+	.work {
+		padding-top: var(--space-6);
+	}
+	.work__grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-8) var(--grid-gap);
+	}
+	@media (max-width: 860px) {
+		.work__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.services {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: var(--space-6) var(--grid-gap);
+	}
+	.service ul {
+		list-style: none;
+		padding: 0;
+		margin-top: var(--space-3);
+	}
+	.service li {
+		padding-block: var(--space-1);
+	}
+</style>

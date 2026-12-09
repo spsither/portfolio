@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="1600" height="900" rx="0" fill="#e7dfd0" />
+  <rect x="0" y="700" width="1600" height="200" rx="0" fill="#d8cfbd" />
+  
+   <ellipse cx="350" cy="760" rx="170" ry="22" fill="#000" opacity=".12"/>
+   <path d="M200 760 L200 260 Q200 220 240 220 L460 220 Q500 220 500 260 L500 760 Z" fill="#0f5c4d"/>
+   <path d="M200 260 L500 260" stroke="#000" stroke-opacity=".15" stroke-width="3"/>
+   <g transform="translate(350 380) scale(0.7)" fill="#f3ecdf"><path d="M-60 60 L-60 -60 L0 10 L0 -60 L60 0 L60 60 L0 -10 L0 60 Z"/></g><text x="350" y="500" font-size="26" fill="#f3ecdf" font-weight="700" text-anchor="middle" letter-spacing="6">ETHIOPIA</text><text x="350" y="540" font-size="22" fill="#f3ecdf" font-weight="400" text-anchor="middle" font-family="Georgia, serif" font-style="italic">Yirgacheffe</text>
+   <line x1="260" y1="600" x2="440" y2="600" stroke="#f3ecdf" opacity=".4"/><text x="350" y="640" font-size="13" fill="#f3ecdf" font-weight="500" text-anchor="middle" letter-spacing="3" opacity=".8">250G · WHOLE BEAN</text>
+   <ellipse cx="800" cy="760" rx="170" ry="22" fill="#000" opacity=".12"/>
+   <path d="M650 760 L650 260 Q650 220 690 220 L910 220 Q950 220 950 260 L950 760 Z" fill="#d97b4a"/>
+   <path d="M650 260 L950 260" stroke="#000" stroke-opacity=".15" stroke-width="3"/>
+   <g transform="translate(800 380) scale(0.7)" fill="#14201c"><path d="M-60 60 L-60 -60 L0 10 L0 -60 L60 0 L60 60 L0 -10 L0 60 Z"/></g><text x="800" y="500" font-size="26" fill="#14201c" font-weight="700" text-anchor="middle" letter-spacing="6">COLOMBIA</text><text x="800" y="540" font-size="22" fill="#14201c" font-weight="400" text-anchor="middle" font-family="Georgia, serif" font-style="italic">Huila</text>
+   <line x1="710" y1="600" x2="890" y2="600" stroke="#14201c" opacity=".4"/><text x="800" y="640" font-size="13" fill="#14201c" font-weight="500" text-anchor="middle" letter-spacing="3" opacity=".8">250G · WHOLE BEAN</text>
+   <ellipse cx="1250" cy="760" rx="170" ry="22" fill="#000" opacity=".12"/>
+   <path d="M1100 760 L1100 260 Q1100 220 1140 220 L1360 220 Q1400 220 1400 260 L1400 760 Z" fill="#14201c"/>
+   <path d="M1100 260 L1400 260" stroke="#000" stroke-opacity=".15" stroke-width="3"/>
+   <g transform="translate(1250 380) scale(0.7)" fill="#f3ecdf"><path d="M-60 60 L-60 -60 L0 10 L0 -60 L60 0 L60 60 L0 -10 L0 60 Z"/></g><text x="1250" y="500" font-size="26" fill="#f3ecdf" font-weight="700" text-anchor="middle" letter-spacing="6">HOUSE</text><text x="1250" y="540" font-size="22" fill="#f3ecdf" font-weight="400" text-anchor="middle" font-family="Georgia, serif" font-style="italic">Espresso</text>
+   <line x1="1160" y1="600" x2="1340" y2="600" stroke="#f3ecdf" opacity=".4"/><text x="1250" y="640" font-size="13" fill="#f3ecdf" font-weight="500" text-anchor="middle" letter-spacing="3" opacity=".8">250G · WHOLE BEAN</text></svg>

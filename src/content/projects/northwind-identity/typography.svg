@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="800" height="1000" rx="0" fill="#14201c" />
+  <text x="60" y="100" font-size="14" fill="#9fb8a4" font-weight="600" letter-spacing="3">PRIMARY TYPEFACE</text>
+  <text x="50" y="420" font-size="320" fill="#f3ecdf" font-weight="700" letter-spacing="-16">Aa</text>
+  <text x="60" y="520" font-size="22" fill="#f3ecdf" font-weight="600" >Grotesk Display — Bold</text>
+  <text x="60" y="600" font-size="26" fill="#9fb8a4" font-weight="500" letter-spacing="2">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+  <text x="60" y="644" font-size="26" fill="#9fb8a4" font-weight="400" letter-spacing="2">abcdefghijklmnopqrstuvwxyz</text>
+  <text x="60" y="688" font-size="26" fill="#9fb8a4" font-weight="400" letter-spacing="2">0123456789 &amp; ! ? @</text>
+  <line x1="60" y1="760" x2="740" y2="760" stroke="#9fb8a4" opacity=".3"/>
+  <text x="60" y="830" font-size="54" fill="#f3ecdf" font-weight="700" letter-spacing="-2">Slow roasted.</text><text x="60" y="890" font-size="28" fill="#d97b4a" font-weight="400" font-family="Georgia, serif" font-style="italic">Small batches, bold character.</text></svg>

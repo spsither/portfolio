@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+const disciplines = [...new Set(projects.flatMap((p) => p.data.disciplines))].sort();
+---
+
+<Layout title="Work" description="Selected UI/UX, branding and graphic design projects.">
+	<section class="container intro">
+		<p class="eyebrow">Index — {projects.length} projects</p>
+		<h1 class="h1">Work</h1>
+		<p class="lead">Interfaces, identities and print. Each project is a story about a problem worth solving.</p>
+
+		<div class="filters" role="group" aria-label="Filter by discipline">
+			<button class="filter" aria-pressed="true" data-filter="all">All</button>
+			{
+				disciplines.map((d) => (
+					<button class="filter" aria-pressed="false" data-filter={d}>
+						{d}
+					</button>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="container">
+		<div class="grid" id="work-grid">
+			{projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+		</div>
+		<p class="empty muted" hidden>No projects in this category yet.</p>
+	</section>
+</Layout>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+	const cards = document.querySelectorAll<HTMLElement>('#work-grid > [data-disciplines]');
+	const empty = document.querySelector<HTMLElement>('.empty');
+
+	buttons.forEach((btn) =>
+		btn.addEventListener('click', () => {
+			const filter = btn.dataset.filter!;
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+			let shown = 0;
+			cards.forEach((card) => {
+				const match = filter === 'all' || card.dataset.disciplines!.split('|').includes(filter);
+				card.hidden = !match;
+				if (match) shown++;
+			});
+			if (empty) empty.hidden = shown > 0;
+		}),
+	);
+</script>
+
+<style>
+	.intro {
+		padding-block: var(--space-9) var(--space-7);
+	}
+	.intro .h1 {
+		margin-top: var(--space-3);
+	}
+	.intro .lead {
+		margin-top: var(--space-4);
+	}
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-7);
+	}
+	.filter {
+		padding: 0.5em 1.1em;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-pill);
+		background: transparent;
+		font-size: var(--step--1);
+		cursor: pointer;
+		transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+	}
+	.filter:hover {
+		border-color: var(--color-ink);
+	}
+	.filter[aria-pressed='true'] {
+		background: var(--color-ink);
+		border-color: var(--color-ink);
+		color: var(--color-bg);
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-8) var(--grid-gap);
+	}
+	.grid > [hidden] {
+		display: none;
+	}
+	@media (max-width: 860px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
