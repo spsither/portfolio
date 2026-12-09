@@ -3,131 +3,157 @@ import Layout from '../layouts/Layout.astro';
 import { site } from '../site';
 
 const experience = [
-	{ years: '2024 — Now', role: 'Senior Product Designer', org: 'Studio Name' },
-	{ years: '2021 — 2024', role: 'Product Designer', org: 'Fintech Company' },
-	{ years: '2019 — 2021', role: 'Graphic Designer', org: 'Branding Agency' },
-	{ years: '2015 — 2019', role: 'BFA, Communication Design', org: 'Art School' },
+	{ years: '2024–now', role: 'Senior Product Designer', org: 'Company', note: 'Observability & developer tooling' },
+	{ years: '2021–2024', role: 'Product Designer', org: 'Fintech company', note: 'Onboarding, growth, design system' },
+	{ years: '2019–2021', role: 'UX Researcher', org: 'Research agency', note: 'Mixed-methods studies for B2B SaaS' },
+	{ years: '2015–2019', role: 'B.Sc. Human–Computer Interaction', org: 'University', note: '' },
 ];
 
-const principles = [
-	{ title: 'Clarity over cleverness', text: 'Every element earns its place. If it doesn’t help someone understand or act, it goes.' },
-	{ title: 'Systems, not screens', text: 'Consistent tokens and components make products faster to build and easier to trust.' },
-	{ title: 'Craft in the details', text: 'Spacing, rhythm and type are where good design becomes great design.' },
+const approach = [
+	{ title: 'Evidence before opinion', text: 'Decisions trace back to something observed: a session, a metric, a quote. When evidence is thin, I say so.' },
+	{ title: 'Write it down', text: 'Research plans, decision logs and findings live in version-controlled docs next to the code, not in slide decks.' },
+	{ title: 'Ship the system', text: 'A finding isn’t done until it changes a component, a token or a guideline that every team uses.' },
 ];
+
+const toolkit = {
+	Research: ['Interviews', 'Usability testing', 'Diary studies', 'Card sorting', 'Tree testing', 'Surveys', 'Funnel analysis'],
+	Design: ['Figma', 'Prototyping', 'Design tokens', 'Information architecture', 'Accessibility (WCAG 2.2)'],
+	Technical: ['HTML/CSS', 'TypeScript (basic)', 'SQL', 'Git', 'Storybook'],
+};
 ---
 
 <Layout title="About">
-	<section class="container about">
-		<div class="about__intro">
-			<p class="eyebrow">About</p>
-			<h1 class="h1">
-				Hi, I’m {site.name.split(' ')[0]}. I design things that feel <span class="serif">obvious</span> in hindsight.
-			</h1>
+	<section class="page head">
+		<h1 class="title">About</h1>
+		<div class="bio">
+			{site.bio.map((p) => <p>{p}</p>)}
 		</div>
-		<div class="about__body">
-			<p class="lead">
-				I’m a {site.role.toLowerCase()} working across product interfaces, brand identity and print. {site.location}.
-			</p>
-			<p class="muted">
-				My process blends research and intuition: I start by understanding people and constraints, then move fast through sketches,
-				prototypes and iterations until the solution feels inevitable. I care deeply about typography, accessibility and the
-				small interactions that make products a joy to use.
-			</p>
-		</div>
+		<p class="mono muted cv">
+			<a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+		</p>
 	</section>
 
-	<section class="container section">
-		<h2 class="eyebrow section-label">Principles</h2>
-		<div class="principles">
+	<section class="page section" aria-labelledby="approach-h">
+		<header class="section-head"><h2 id="approach-h">Approach</h2></header>
+		<ol class="approach">
 			{
-				principles.map((p, i) => (
-					<div class="principle" data-reveal>
-						<span class="principle__num">{String(i + 1).padStart(2, '0')}</span>
-						<h3 class="h3">{p.title}</h3>
-						<p class="muted">{p.text}</p>
-					</div>
-				))
-			}
-		</div>
-	</section>
-
-	<section class="container section">
-		<h2 class="eyebrow section-label">Experience</h2>
-		<ul class="timeline">
-			{
-				experience.map((e) => (
-					<li data-reveal>
-						<span class="muted">{e.years}</span>
-						<span>{e.role}</span>
-						<span class="muted">{e.org}</span>
+				approach.map((a, i) => (
+					<li>
+						<span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+						<div>
+							<h3>{a.title}</h3>
+							<p class="muted">{a.text}</p>
+						</div>
 					</li>
 				))
 			}
-		</ul>
+		</ol>
+	</section>
+
+	<section class="page section" aria-labelledby="exp-h">
+		<header class="section-head"><h2 id="exp-h">Experience</h2></header>
+		<table class="exp">
+			<tbody>
+				{
+					experience.map((e) => (
+						<tr>
+							<td class="mono muted exp__years">{e.years}</td>
+							<td>
+								<strong>{e.role}</strong>, {e.org}
+								{e.note && <p class="muted">{e.note}</p>}
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</section>
+
+	<section class="page section" aria-labelledby="toolkit-h">
+		<header class="section-head"><h2 id="toolkit-h">Toolkit</h2></header>
+		<dl class="toolkit">
+			{
+				Object.entries(toolkit).map(([group, items]) => (
+					<div>
+						<dt class="label">{group}</dt>
+						<dd>
+							<ul class="tags">
+								{items.map((t) => (
+									<li class="tag">{t}</li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
 	</section>
 </Layout>
 
 <style>
-	.about {
-		display: grid;
-		grid-template-columns: 1.4fr 1fr;
-		gap: var(--space-8);
-		align-items: end;
-		padding-block: var(--space-9) var(--space-6);
+	.head {
+		padding-top: var(--space-8);
 	}
-	.about .h1 {
+	.bio {
+		max-width: 62ch;
+		margin-top: var(--space-4);
+		font-size: var(--text-md);
+		color: var(--color-ink-2);
+	}
+	.bio p + p {
 		margin-top: var(--space-3);
 	}
-	.about__body > * + * {
-		margin-top: var(--space-4);
+	.cv {
+		margin-top: var(--space-5);
 	}
-	@media (max-width: 900px) {
-		.about {
-			grid-template-columns: 1fr;
-			gap: var(--space-6);
-		}
-	}
-	.section-label {
-		padding-bottom: var(--space-4);
-		margin-bottom: var(--space-6);
-		border-bottom: 1px solid var(--color-line);
-	}
-	.principles {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-		gap: var(--grid-gap);
-	}
-	.principle {
-		padding: var(--space-6);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		border: 1px solid var(--color-line);
-	}
-	.principle__num {
-		display: block;
-		margin-bottom: var(--space-6);
-		font-family: var(--font-mono);
-		font-size: var(--step--1);
-		color: var(--color-accent);
-	}
-	.principle p {
-		margin-top: var(--space-2);
-	}
-	.timeline {
-		list-style: none;
+	.approach {
 		padding: 0;
+		list-style: none;
+		margin-top: calc(-1 * var(--space-4) - 1px);
 	}
-	.timeline li {
+	.approach li {
 		display: grid;
-		grid-template-columns: 1fr 2fr 1.5fr;
-		gap: var(--space-4);
+		grid-template-columns: 2.5rem 1fr;
 		padding-block: var(--space-4);
-		border-bottom: 1px solid var(--color-line);
+		border-bottom: var(--border);
 	}
-	@media (max-width: 640px) {
-		.timeline li {
+	.approach h3 {
+		font-size: var(--text-base);
+		font-weight: 600;
+	}
+	.approach p {
+		margin-top: var(--space-1);
+		max-width: 62ch;
+	}
+	.exp {
+		width: 100%;
+		margin-top: calc(-1 * var(--space-4) - 1px);
+	}
+	.exp td {
+		padding-block: var(--space-3);
+		border-bottom: var(--border);
+		vertical-align: top;
+	}
+	.exp strong {
+		font-weight: 600;
+	}
+	.exp__years {
+		width: 9rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.toolkit {
+		display: grid;
+		gap: var(--space-4);
+	}
+	.toolkit div {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		align-items: baseline;
+	}
+	@media (max-width: 560px) {
+		.toolkit div {
 			grid-template-columns: 1fr;
-			gap: var(--space-1);
+			gap: var(--space-2);
 		}
 	}
 </style>

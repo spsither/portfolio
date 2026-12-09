@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="1600" height="900" rx="0" fill="#f3ecdf" />
-  <g stroke="#d97b4a" stroke-width="1.5" fill="none" opacity=".8">
-   <line x1="500" y1="150" x2="500" y2="750"/><line x1="500" y1="150" x2="1100" y2="150"/><line x1="575" y1="150" x2="575" y2="750"/><line x1="500" y1="225" x2="1100" y2="225"/><line x1="650" y1="150" x2="650" y2="750"/><line x1="500" y1="300" x2="1100" y2="300"/><line x1="725" y1="150" x2="725" y2="750"/><line x1="500" y1="375" x2="1100" y2="375"/><line x1="800" y1="150" x2="800" y2="750"/><line x1="500" y1="450" x2="1100" y2="450"/><line x1="875" y1="150" x2="875" y2="750"/><line x1="500" y1="525" x2="1100" y2="525"/><line x1="950" y1="150" x2="950" y2="750"/><line x1="500" y1="600" x2="1100" y2="600"/><line x1="1025" y1="150" x2="1025" y2="750"/><line x1="500" y1="675" x2="1100" y2="675"/><line x1="1100" y1="150" x2="1100" y2="750"/><line x1="500" y1="750" x2="1100" y2="750"/>
-   <circle cx="800" cy="450" r="300"/><circle cx="800" cy="450" r="212"/><line x1="500" y1="750" x2="1100" y2="150"/><line x1="500" y1="150" x2="1100" y2="750"/>
-  </g>
-  <g transform="translate(800 450) scale(4.2)" fill="#0f5c4d"><path d="M-60 60 L-60 -60 L0 10 L0 -60 L60 0 L60 60 L0 -10 L0 60 Z"/></g>
-  <text x="80" y="110" font-size="16" fill="#14201c" font-weight="600" letter-spacing="3">LOGO CONSTRUCTION</text><text x="80" y="140" font-size="14" fill="#6d6a60" font-weight="400" >8 × 8 grid · 45° wind vector · optical overshoot 2%</text>
-  <text x="1520" y="820" font-size="64" fill="#d97b4a" font-weight="300" text-anchor="end">01</text></svg>

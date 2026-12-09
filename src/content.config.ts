@@ -3,9 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * Projects collection
- * Each project lives in its own folder: src/content/projects/<slug>/index.md
- * Put the project's images next to the markdown file and reference them relatively.
+ * Case studies
+ * Each lives in its own folder: src/content/projects/<slug>/index.md
+ * Put images next to the markdown file and reference them relatively.
  */
 const projects = defineCollection({
 	loader: glob({ pattern: '**/index.md', base: './src/content/projects' }),
@@ -14,40 +14,45 @@ const projects = defineCollection({
 			title: z.string(),
 			summary: z.string(),
 			date: z.coerce.date(),
-			/** Discipline tags — used for filtering on /work */
-			disciplines: z.array(z.enum(['UI/UX', 'Branding', 'Graphic Design', 'Design Systems', 'Motion', 'Illustration'])),
-			client: z.string().optional(),
+
+			/** Broad type of work — used for filtering on /work */
+			tags: z.array(z.string()).min(1),
+			/** Research methods used — shown in metadata and counted on the home page */
+			methods: z.array(z.string()).default([]),
+
 			role: z.string().optional(),
+			team: z.string().optional(),
 			timeline: z.string().optional(),
 			tools: z.array(z.string()).default([]),
+			/** External references: repo, report PDF, Figma file, talk… */
+			links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
 
 			cover: image(),
 			coverAlt: z.string(),
-			/** Per-project accent colour, applied to the case study page */
-			accent: z.string().default('#ff4d1f'),
+			coverCaption: z.string().optional(),
 
 			/**
-			 * Layout of the detail page:
-			 *  - case-study: narrative-first, metrics + body + gallery
-			 *  - showcase:   visual-first, large hero, palette + gallery before text
-			 *  - gallery:    image-led grid with minimal copy (posters, illustration)
+			 * Detail-page layout:
+			 *  - case-study: narrative with sidebar table of contents
+			 *  - report:     same, with numbered sections (1, 1.1 …) like a paper
+			 *  - artifacts:  research artifacts grid first, short write-up after
 			 */
-			layout: z.enum(['case-study', 'showcase', 'gallery']).default('case-study'),
+			layout: z.enum(['case-study', 'report', 'artifacts']).default('case-study'),
 
-			/** Key outcomes, shown as large numerals */
-			metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+			/** 3–5 one-line key findings / TL;DR */
+			tldr: z.array(z.string()).default([]),
 
-			/** Brand colour swatches */
-			palette: z.array(z.object({ name: z.string(), hex: z.string() })).default([]),
+			/** Measured outcomes */
+			metrics: z.array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() })).default([]),
 
-			/** Images rendered as a grid. size controls the column span. */
+			/** Figures rendered as a grid. size controls the column span. */
 			gallery: z
 				.array(
 					z.object({
 						src: image(),
 						alt: z.string(),
 						caption: z.string().optional(),
-						size: z.enum(['full', 'half', 'third']).default('full'),
+						size: z.enum(['full', 'half']).default('full'),
 					}),
 				)
 				.default([]),

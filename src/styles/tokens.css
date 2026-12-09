@@ -1,42 +1,43 @@
 /* ==========================================================================
    Design tokens
-   Every visual decision on the site references these variables.
-   Change them here and the whole system updates.
+   A restrained, document-style system: neutral greys, one accent,
+   hairline rules, and monospace for anything that is metadata.
    ========================================================================== */
 
 :root {
-	/* ---- Colour: neutrals ---- */
-	--color-bg: #f6f5f2;
-	--color-surface: #ffffff;
-	--color-surface-2: #ecebe7;
-	--color-ink: #111111;
-	--color-ink-2: #3d3d3d;
-	--color-muted: #73716c;
-	--color-line: #dcdad4;
+	color-scheme: light dark;
 
-	/* ---- Colour: brand ---- */
-	--color-accent: #ff4d1f;
-	--color-accent-ink: #ffffff;
+	/* ---- Colour ---- */
+	--color-bg: #ffffff;
+	--color-surface: #f6f7f8;
+	--color-surface-2: #eef0f2;
+	--color-line: #e3e5e8;
+	--color-line-strong: #c9cdd2;
+	--color-ink: #16181d;
+	--color-ink-2: #3b4048;
+	--color-muted: #687080;
+	--color-subtle: #838b96; /* comparison marks in figures; validated >= 3:1 */
+
+	/* The only hue. Links, focus, current state, highlighted data. */
+	--color-accent: #2f5bea;
+	--color-accent-soft: color-mix(in srgb, var(--color-accent) 9%, transparent);
 
 	/* ---- Typography ---- */
-	--font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
-	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, ui-serif, serif;
-	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-	/* Fluid type scale (1.25 ratio, scales between 360px and 1440px viewports) */
-	--step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
-	--step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
-	--step-1: clamp(1.25rem, 1.18rem + 0.33vw, 1.45rem);
-	--step-2: clamp(1.56rem, 1.43rem + 0.6vw, 1.95rem);
-	--step-3: clamp(1.95rem, 1.7rem + 1.1vw, 2.75rem);
-	--step-4: clamp(2.44rem, 1.98rem + 2vw, 4rem);
-	--step-5: clamp(3.05rem, 2.2rem + 3.8vw, 6.25rem);
+	/* Modest scale (1.2 ratio). Hierarchy comes from weight and space, not size. */
+	--text-xs: 0.75rem; /* 12 */
+	--text-sm: 0.8125rem; /* 13 */
+	--text-base: 0.9375rem; /* 15 */
+	--text-md: 1.0625rem; /* 17 */
+	--text-lg: 1.375rem; /* 22 */
+	--text-xl: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem); /* 26–34 */
 
-	--leading-tight: 1.05;
-	--leading-snug: 1.3;
+	--leading-tight: 1.2;
 	--leading-normal: 1.6;
-	--tracking-tight: -0.035em;
-	--tracking-wide: 0.08em;
+	--tracking-tight: -0.015em;
+	--tracking-caps: 0.06em;
 
 	/* ---- Spacing (4px base) ---- */
 	--space-1: 0.25rem;
@@ -48,40 +49,33 @@
 	--space-7: 3rem;
 	--space-8: 4rem;
 	--space-9: 6rem;
-	--space-10: 9rem;
 
 	/* ---- Layout ---- */
-	--width-max: 1320px;
-	--width-prose: 68ch;
-	--gutter: clamp(1.25rem, 4vw, 3rem);
-	--grid-gap: clamp(1rem, 2vw, 1.5rem);
+	--width-page: 1080px;
+	--width-text: 680px;
+	--width-toc: 200px;
+	--gutter: clamp(1.25rem, 4vw, 2rem);
+	--header-h: 52px;
 
 	/* ---- Shape ---- */
-	--radius-sm: 6px;
-	--radius-md: 12px;
-	--radius-lg: 20px;
-	--radius-pill: 999px;
+	--radius: 6px;
+	--border: 1px solid var(--color-line);
 
-	/* ---- Elevation ---- */
-	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-	--shadow-md: 0 10px 30px -12px rgb(0 0 0 / 0.18);
-
-	/* ---- Motion ---- */
-	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-	--duration-fast: 160ms;
-	--duration-base: 320ms;
-	--duration-slow: 700ms;
+	/* ---- Motion: minimal, functional only ---- */
+	--duration: 120ms;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-bg: #0e0e0d;
-		--color-surface: #171716;
-		--color-surface-2: #1f1f1e;
-		--color-ink: #f2f1ed;
-		--color-ink-2: #c9c7c1;
-		--color-muted: #8d8b85;
-		--color-line: #2b2b29;
-		--shadow-md: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+		--color-bg: #0c0d0f;
+		--color-surface: #131518;
+		--color-surface-2: #1a1d21;
+		--color-line: #24272c;
+		--color-line-strong: #353a41;
+		--color-ink: #e7e9ec;
+		--color-ink-2: #b8bdc5;
+		--color-muted: #8a919c;
+		--color-subtle: #6b7280;
+		--color-accent: #6d8cf5;
 	}
 }

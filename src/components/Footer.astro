@@ -1,72 +1,65 @@
 ---
 import { site } from '../site';
-const year = new Date().getFullYear();
+const built = new Date();
+const iso = built.toISOString().slice(0, 10);
 ---
 
 <footer class="footer">
-	<div class="container">
-		<div class="footer__cta" data-reveal>
-			<p class="eyebrow">{site.availability}</p>
-			<a href={`mailto:${site.email}`} class="footer__email">
-				Let’s make something <span class="serif">good.</span>
-				<span class="footer__arrow" aria-hidden="true">↗</span>
-			</a>
+	<div class="page footer__inner">
+		<div>
+			<p>{site.name}</p>
+			<p class="muted"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
 		</div>
-		<div class="footer__bottom">
-			<p class="muted">© {year} {site.name}</p>
-			<ul class="footer__socials">
-				{
-					site.socials.map((s) => (
-						<li>
-							<a href={s.href} class="link" target="_blank" rel="noopener noreferrer">
-								{s.label}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
+		<ul class="footer__links">
+			{
+				site.links.map((l) => (
+					<li>
+						<a href={l.href} target="_blank" rel="noopener noreferrer">
+							{l.label} <span aria-hidden="true">↗</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<p class="muted footer__meta">
+			Last updated <time datetime={built.toISOString()}>{iso}</time> · Built with Astro
+		</p>
 	</div>
 </footer>
 
 <style>
 	.footer {
 		margin-top: var(--space-9);
-		border-top: 1px solid var(--color-line);
+		border-top: var(--border);
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
 	}
-	.footer__cta {
-		padding-block: var(--space-9) var(--space-8);
+	.footer__inner {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: var(--space-4) var(--space-6);
+		padding-block: var(--space-6);
 	}
-	.footer__email {
-		display: inline-block;
-		margin-top: var(--space-4);
-		font-size: var(--step-4);
-		font-weight: 600;
-		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-tight);
-		text-wrap: balance;
-	}
-	.footer__arrow {
-		display: inline-block;
-		color: var(--color-accent);
-		transition: transform var(--duration-base) var(--ease-out);
-	}
-	.footer__email:hover .footer__arrow {
-		transform: translate(6px, -6px);
-	}
-	.footer__bottom {
+	.footer__links {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-4);
-		justify-content: space-between;
-		padding-block: var(--space-5);
-		border-top: 1px solid var(--color-line);
-		font-size: var(--step--1);
-	}
-	.footer__socials {
-		display: flex;
-		gap: var(--space-5);
-		list-style: none;
 		padding: 0;
+		list-style: none;
+	}
+	.footer__links a {
+		color: var(--color-muted);
+	}
+	.footer__links a:hover {
+		color: var(--color-ink);
+	}
+	.footer__meta {
+		grid-column: 1 / -1;
+		font-size: var(--text-xs);
+	}
+	@media (max-width: 640px) {
+		.footer__inner {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

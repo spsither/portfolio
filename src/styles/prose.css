@@ -1,128 +1,184 @@
-/* Styles for rendered markdown inside project pages */
+/* ==========================================================================
+   Article styles — rendered markdown + figures on case-study pages
+   ========================================================================== */
 
+/* ---- Figures (shared by markdown images, gallery, cover, embeds) ----
+   Every figure on a page is numbered automatically: "Fig. 1", "Fig. 2" … */
+.article {
+	counter-reset: fig;
+}
+.figure__frame {
+	overflow: hidden;
+	border: var(--border);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+}
+.figure__frame img {
+	width: 100%;
+	height: auto;
+}
+.figure__caption {
+	counter-increment: fig;
+	margin-top: var(--space-2);
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+	line-height: 1.5;
+}
+.figure__caption::before {
+	content: 'Fig. ' counter(fig) '  ';
+	white-space: pre;
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	color: var(--color-ink);
+}
+
+/* ---- Prose ---- */
 .prose {
-	max-width: var(--width-prose);
+	max-width: var(--width-text);
 	color: var(--color-ink-2);
+	font-size: var(--text-base);
 }
 .prose > * + * {
-	margin-top: var(--space-5);
+	margin-top: var(--space-4);
 }
 .prose h2 {
 	margin-top: var(--space-8);
+	padding-top: var(--space-4);
+	border-top: var(--border);
 	color: var(--color-ink);
-	font-size: var(--step-3);
+	font-size: var(--text-lg);
 	font-weight: 600;
-	line-height: 1.1;
-	letter-spacing: -0.025em;
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
 }
-.prose h2 + * {
-	margin-top: var(--space-4);
+.prose > h2:first-child {
+	margin-top: 0;
 }
 .prose h3 {
 	margin-top: var(--space-6);
 	color: var(--color-ink);
-	font-size: var(--step-1);
+	font-size: var(--text-md);
 	font-weight: 600;
+}
+.prose h2 + *,
+.prose h3 + * {
+	margin-top: var(--space-3);
 }
 .prose strong {
 	color: var(--color-ink);
 	font-weight: 600;
 }
 .prose a {
-	color: var(--color-ink);
+	color: var(--color-accent);
 	text-decoration: underline;
-	text-decoration-color: var(--color-accent);
+	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;
-	text-decoration-thickness: 1.5px;
 }
 .prose ul,
 .prose ol {
-	padding-left: 1.2em;
+	padding-left: 1.4em;
 }
 .prose li + li {
-	margin-top: var(--space-2);
+	margin-top: var(--space-1);
 }
 .prose li::marker {
-	color: var(--color-accent);
+	color: var(--color-muted);
 }
 .prose code {
-	font-family: var(--font-mono);
-	font-size: 0.88em;
 	padding: 0.1em 0.35em;
-	border-radius: var(--radius-sm);
-	background: var(--color-surface-2);
+	border: var(--border);
+	border-radius: 4px;
+	background: var(--color-surface);
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+	color: var(--color-ink);
+}
+.prose pre {
+	padding: var(--space-4);
+	border: var(--border);
+	border-radius: var(--radius);
+	background: var(--color-surface) !important;
+	font-size: var(--text-sm);
+	overflow-x: auto;
+}
+.prose pre code {
+	padding: 0;
+	border: 0;
+	background: none;
 }
 .prose hr {
-	margin-block: var(--space-8);
+	margin-block: var(--space-7);
 	border: 0;
-	border-top: 1px solid var(--color-line);
+	border-top: var(--border);
 }
 
-/* Pull quote */
+/* Quotes from participants */
 .prose blockquote {
-	margin-block: var(--space-7);
-	padding-left: var(--space-5);
-	border-left: 2px solid var(--color-accent);
+	margin-block: var(--space-5);
+	padding: var(--space-1) 0 var(--space-1) var(--space-4);
+	border-left: 2px solid var(--color-line-strong);
 	color: var(--color-ink);
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-size: var(--step-2);
-	line-height: var(--leading-snug);
 }
 .prose blockquote p + p {
-	margin-top: var(--space-3);
-	font-family: var(--font-sans);
-	font-style: normal;
-	font-size: var(--step--1);
+	margin-top: var(--space-1);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
 	color: var(--color-muted);
 }
 
-/* Images: break out of the text column to feel editorial */
-.prose img {
+/* ---- Markdown images become numbered figures ----
+   Write the caption in italics on the line directly below the image:
+     ![Alt text](./image.svg)
+     *Caption text*
+   The image and caption render as "Fig. N  Caption". */
+.prose p:has(> img) {
+	margin-top: var(--space-6);
+}
+.prose p > img {
 	width: 100%;
-	border-radius: var(--radius-md);
-	background: var(--color-surface-2);
+	border: var(--border);
+	border-radius: var(--radius);
+	background: var(--color-surface);
 }
-.prose p:has(> img:only-child),
-.prose figure {
-	margin-block: var(--space-7);
-}
-.prose figcaption {
+.prose p > img + em,
+.prose .pair + p:has(> em:only-child) {
+	counter-increment: fig;
+	display: block;
 	margin-top: var(--space-2);
-	font-size: var(--step--1);
+	font-style: normal;
+	font-size: var(--text-sm);
 	color: var(--color-muted);
+	line-height: 1.5;
 }
-@media (min-width: 1100px) {
-	.prose p:has(> img:only-child),
-	.prose figure,
-	.prose .wide {
-		width: calc(100% + 24vw);
-		max-width: calc(var(--width-max) - 2 * var(--gutter));
-	}
+.prose .pair + p:has(> em:only-child) em {
+	font-style: normal;
+}
+.prose p > img + em::before,
+.prose .pair + p:has(> em:only-child)::before {
+	content: 'Fig. ' counter(fig) '  ';
+	white-space: pre;
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	color: var(--color-ink);
+}
+.prose p:has(> img) + *,
+.prose .pair + p:has(> em:only-child) + * {
+	margin-top: var(--space-6);
 }
 
-/* Side-by-side image pairs: wrap in <div class="pair"> in markdown */
+/* Side-by-side figures: <div class="pair"> with images (blank lines inside) */
 .prose .pair {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: var(--grid-gap);
-	margin-block: var(--space-7);
+	gap: var(--space-3);
+	margin-top: var(--space-6);
 }
 .prose .pair > p,
-.prose .pair > p:has(> img:only-child) {
+.prose .pair > p:has(> img) {
 	margin: 0;
-	width: auto;
 }
-.prose .pair img {
-	height: 100%;
-	object-fit: cover;
-	border: 1px solid var(--color-line);
-}
-@media (min-width: 1100px) {
-	.prose .pair {
-		width: calc(100% + 24vw);
-		max-width: calc(var(--width-max) - 2 * var(--gutter));
-	}
+.prose .pair + p:has(> em:only-child) {
+	margin-top: var(--space-2);
 }
 @media (max-width: 640px) {
 	.prose .pair {
@@ -130,60 +186,99 @@
 	}
 }
 
-/* Process steps: wrap an <ol class="steps"> */
+/* ---- Tables ---- */
+.prose table {
+	width: 100%;
+	margin-block: var(--space-5);
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+	display: block;
+	overflow-x: auto;
+}
+.prose thead th {
+	padding: var(--space-2) var(--space-4) var(--space-2) 0;
+	border-bottom: 1px solid var(--color-line-strong);
+	text-align: left;
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-caps);
+	color: var(--color-muted);
+	white-space: nowrap;
+}
+.prose td {
+	padding: var(--space-2) var(--space-4) var(--space-2) 0;
+	border-bottom: var(--border);
+	vertical-align: top;
+}
+
+/* ---- Callout: <aside class="note"> ---- */
+.prose .note {
+	padding: var(--space-3) var(--space-4);
+	border: var(--border);
+	border-left: 2px solid var(--color-accent);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+	font-size: var(--text-sm);
+	color: var(--color-ink-2);
+}
+
+/* ---- Process steps: <ol class="steps"> ---- */
 .prose ol.steps {
-	list-style: none;
 	padding: 0;
+	list-style: none;
 	counter-reset: step;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-	gap: var(--grid-gap);
+	border-top: var(--border);
 }
 .prose ol.steps li {
 	counter-increment: step;
+	display: grid;
+	grid-template-columns: 2.5rem 1fr;
 	margin: 0;
-	padding: var(--space-5);
-	border: 1px solid var(--color-line);
-	border-radius: var(--radius-md);
-	background: var(--color-surface);
-	font-size: var(--step--1);
+	padding-block: var(--space-3);
+	border-bottom: var(--border);
+	font-size: var(--text-sm);
 }
 .prose ol.steps li::before {
 	content: counter(step, decimal-leading-zero);
-	display: block;
-	margin-bottom: var(--space-3);
 	font-family: var(--font-mono);
-	color: var(--color-accent);
+	font-size: var(--text-xs);
+	color: var(--color-muted);
+	padding-top: 0.15em;
 }
 
-/* Tables (e.g. design tokens) */
-.prose table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: var(--step--1);
-	font-variant-numeric: tabular-nums;
+/* ---- Report layout: numbered sections ---- */
+.prose--numbered {
+	counter-reset: h2;
 }
-.prose th {
-	text-align: left;
+.prose--numbered h2 {
+	counter-increment: h2;
+	counter-reset: h3;
+}
+.prose--numbered h3 {
+	counter-increment: h3;
+}
+.prose--numbered h2::before {
+	content: counter(h2) '  ';
+	white-space: pre;
 	font-family: var(--font-mono);
 	font-weight: 400;
-	text-transform: uppercase;
-	letter-spacing: var(--tracking-wide);
-	font-size: 0.72rem;
 	color: var(--color-muted);
 }
-.prose th,
-.prose td {
-	padding: var(--space-3) var(--space-3) var(--space-3) 0;
-	border-bottom: 1px solid var(--color-line);
+.prose--numbered h3::before {
+	content: counter(h2) '.' counter(h3) '  ';
+	white-space: pre;
+	font-family: var(--font-mono);
+	font-weight: 400;
+	font-size: var(--text-sm);
+	color: var(--color-muted);
 }
 
-/* Callout: <aside class="note"> */
-.prose .note {
-	padding: var(--space-5);
-	border-radius: var(--radius-md);
-	background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
-	border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
-	font-size: var(--step--1);
-	color: var(--color-ink);
+/* Code blocks: minimal dual-theme highlighting (see astro.config.mjs) */
+@media (prefers-color-scheme: dark) {
+	.prose .astro-code,
+	.prose .astro-code span {
+		color: var(--shiki-dark) !important;
+	}
 }

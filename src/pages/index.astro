@@ -1,149 +1,136 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import { getProjects } from '../lib/projects';
 import { site } from '../site';
 
 const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
-const selected = (featured.length ? featured : projects).slice(0, 5);
+const selected = featured.length ? featured : projects;
 
-const services = [
-	{ title: 'Product & UX', items: ['User research', 'Information architecture', 'Prototyping', 'Usability testing'] },
-	{ title: 'Interface Design', items: ['Web & mobile apps', 'Design systems', 'Interaction design', 'Accessibility'] },
-	{ title: 'Visual Identity', items: ['Logo & brand marks', 'Typography', 'Brand guidelines', 'Packaging'] },
-	{ title: 'Graphic Design', items: ['Editorial & print', 'Posters', 'Illustration', 'Motion graphics'] },
-];
+// Count how often each research method appears across case studies
+const methodCounts = Object.entries(
+	projects.flatMap((p) => p.data.methods).reduce<Record<string, number>>((acc, m) => ((acc[m] = (acc[m] ?? 0) + 1), acc), {}),
+).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
 <Layout>
-	<section class="hero container">
-		<p class="eyebrow hero__eyebrow">
-			<span class="hero__dot" aria-hidden="true"></span>
-			{site.availability}
-		</p>
-		<h1 class="display hero__title">
-			Designer shaping <span class="serif">clear</span> interfaces &amp; considered brands.
-		</h1>
-		<div class="hero__foot">
-			<p class="lead">{site.description}</p>
-			<div class="hero__actions">
-				<a href="/work" class="button">View work →</a>
-				<a href="/about" class="button button--ghost">About me</a>
+	<section class="page intro">
+		<h1 class="title">{site.name}</h1>
+		<p class="intro__role mono">{site.role}</p>
+		<div class="intro__bio">
+			{site.bio.map((p) => <p>{p}</p>)}
+		</div>
+
+		<dl class="facts mono">
+			<div>
+				<dt>now</dt>
+				<dd>{site.now}</dd>
 			</div>
-		</div>
+			<div>
+				<dt>focus</dt>
+				<dd>{site.focus.join(' · ')}</dd>
+			</div>
+			<div>
+				<dt>location</dt>
+				<dd>{site.location}</dd>
+			</div>
+			<div>
+				<dt>contact</dt>
+				<dd>
+					<a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+					{site.links.map((l) => (
+						<>
+							{' · '}
+							<a class="link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+						</>
+					))}
+				</dd>
+			</div>
+		</dl>
 	</section>
 
-	<section class="container section work" aria-labelledby="selected-work">
+	<section class="page section" aria-labelledby="cases-h">
 		<header class="section-head">
-			<h2 id="selected-work" class="eyebrow">Selected work</h2>
-			<a href="/work" class="link muted">All projects ({projects.length})</a>
+			<h2 id="cases-h">Selected case studies <span class="count mono">{selected.length}</span></h2>
+			<a href="/work" class="link mono">view index →</a>
 		</header>
-		<div class="work__grid">
-			{selected.map((project, i) => <ProjectCard project={project} index={i} size={i === 0 ? 'large' : 'default'} />)}
-		</div>
+		<ol class="rows">
+			{selected.map((project, i) => <ProjectRow project={project} index={i} />)}
+		</ol>
 	</section>
 
-	<section class="container section" aria-labelledby="services">
+	<section class="page section" aria-labelledby="methods-h">
 		<header class="section-head">
-			<h2 id="services" class="eyebrow">What I do</h2>
+			<h2 id="methods-h">Methods used</h2>
+			<span class="muted mono">across {projects.length} case studies</span>
 		</header>
-		<div class="services">
+		<ul class="methods">
 			{
-				services.map((s) => (
-					<div class="service" data-reveal>
-						<h3 class="h3">{s.title}</h3>
-						<ul>
-							{s.items.map((item) => (
-								<li class="muted">{item}</li>
-							))}
-						</ul>
-					</div>
+				methodCounts.map(([method, count]) => (
+					<li>
+						<span>{method}</span>
+						<span class="count mono">{count}</span>
+					</li>
 				))
 			}
-		</div>
+		</ul>
 	</section>
 </Layout>
 
 <style>
-	.hero {
-		padding-block: var(--space-9) var(--space-8);
+	.intro {
+		padding-top: var(--space-8);
 	}
-	.hero__eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
+	.intro__role {
+		margin-top: var(--space-2);
+		color: var(--color-muted);
 	}
-	.hero__dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: #22c55e;
-		box-shadow: 0 0 0 0 rgb(34 197 94 / 0.5);
-		animation: pulse 2.4s infinite;
-	}
-	@keyframes pulse {
-		70% {
-			box-shadow: 0 0 0 8px rgb(34 197 94 / 0);
-		}
-		100% {
-			box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
-		}
-	}
-	.hero__title {
+	.intro__bio {
+		max-width: 62ch;
 		margin-top: var(--space-5);
-		max-width: 16ch;
+		font-size: var(--text-md);
+		color: var(--color-ink-2);
 	}
-	.hero__title .serif {
-		color: var(--color-accent);
-	}
-	.hero__foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: var(--space-6);
-		margin-top: var(--space-7);
-	}
-	.hero__actions {
-		display: flex;
-		gap: var(--space-3);
-	}
-
-	.section-head {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		padding-bottom: var(--space-4);
-		margin-bottom: var(--space-6);
-		border-bottom: 1px solid var(--color-line);
-		font-size: var(--step--1);
-	}
-	.work {
-		padding-top: var(--space-6);
-	}
-	.work__grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--space-8) var(--grid-gap);
-	}
-	@media (max-width: 860px) {
-		.work__grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.services {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-		gap: var(--space-6) var(--grid-gap);
-	}
-	.service ul {
-		list-style: none;
-		padding: 0;
+	.intro__bio p + p {
 		margin-top: var(--space-3);
 	}
-	.service li {
-		padding-block: var(--space-1);
+	.facts {
+		display: grid;
+		gap: var(--space-1);
+		margin-top: var(--space-6);
+		padding-top: var(--space-4);
+		border-top: var(--border);
+		font-size: var(--text-sm);
+	}
+	.facts div {
+		display: grid;
+		grid-template-columns: 10ch 1fr;
+		gap: var(--space-3);
+	}
+	.facts dt {
+		color: var(--color-muted);
+	}
+	.rows {
+		padding: 0;
+		list-style: none;
+		border-top: var(--border);
+		margin-top: calc(-1 * var(--space-4) - 1px);
+	}
+
+	.methods {
+		columns: 3 220px;
+		column-gap: var(--space-6);
+		padding: 0;
+		list-style: none;
+		font-size: var(--text-sm);
+	}
+	.methods li {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-block: var(--space-2);
+		border-bottom: var(--border);
+		break-inside: avoid;
 	}
 </style>

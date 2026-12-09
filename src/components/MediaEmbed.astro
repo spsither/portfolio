@@ -1,36 +1,35 @@
 ---
 interface Props {
-	/** Self-hosted video path (e.g. /videos/reel.mp4) */
+	/** Self-hosted video path (e.g. /videos/walkthrough.mp4) */
 	video?: string;
 	/** Embeddable URL — YouTube, Vimeo, Figma, etc. */
 	embed?: { url: string; title: string; ratio: string };
-	poster?: string;
 }
-const { video, embed, poster } = Astro.props;
+const { video, embed } = Astro.props;
 ---
 
 {
 	video && (
-		<figure class="media" data-reveal>
-			<video src={video} poster={poster} autoplay muted loop playsinline controls preload="metadata" />
+		<figure class="figure">
+			<div class="figure__frame">
+				<video src={video} controls muted playsinline preload="metadata" />
+			</div>
+			<figcaption class="figure__caption">Video walkthrough</figcaption>
 		</figure>
 	)
 }
 {
 	embed && (
-		<figure class="media" data-reveal style={`aspect-ratio: ${embed.ratio}`}>
-			<iframe src={embed.url} title={embed.title} loading="lazy" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" />
+		<figure class="figure">
+			<div class="figure__frame" style={`aspect-ratio: ${embed.ratio}`}>
+				<iframe src={embed.url} title={embed.title} loading="lazy" allowfullscreen allow="fullscreen; picture-in-picture" />
+			</div>
+			<figcaption class="figure__caption">{embed.title}</figcaption>
 		</figure>
 	)
 }
 
 <style>
-	.media {
-		overflow: hidden;
-		border-radius: var(--radius-lg);
-		background: var(--color-surface-2);
-		border: 1px solid var(--color-line);
-	}
 	video,
 	iframe {
 		width: 100%;

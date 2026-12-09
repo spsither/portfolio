@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400"><style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.bg{fill:#ffffff}.sf{fill:#f6f7f8}.sf2{fill:#eef0f2}.wf{fill:#e3e5e8}
+.ink{fill:#16181d}.ink2{fill:#3b4048}.mu{fill:#687080}.sub{fill:#838b96}.ac{fill:#2f5bea}.acsoft{fill:#2f5bea;fill-opacity:.1}
+.ln{stroke:#e3e5e8;fill:none}.lns{stroke:#c9cdd2;fill:none}.lni{stroke:#16181d;fill:none}.lnm{stroke:#838b96;fill:none}.lna{stroke:#2f5bea;fill:none}
+.inv{fill:#ffffff}
+.h0{fill:#eef2fd}.h1{fill:#c9d5fb}.h2{fill:#94acf6}.h3{fill:#5b80ef}.h4{fill:#2f5bea}.h5{fill:#1d3fb0}
+.hl{fill:#16181d}.hd{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0c0d0f}.sf{fill:#131518}.sf2{fill:#1a1d21}.wf{fill:#24272c}
+.ink{fill:#e7e9ec}.ink2{fill:#b8bdc5}.mu{fill:#8a919c}.sub{fill:#6b7280}.ac{fill:#6d8cf5}.acsoft{fill:#6d8cf5;fill-opacity:.14}
+.ln{stroke:#24272c}.lns{stroke:#353a41}.lni{stroke:#e7e9ec}.lnm{stroke:#6b7280}.lna{stroke:#6d8cf5}
+.inv{fill:#0c0d0f}
+.h0{fill:#161b29}.h1{fill:#1d2a4f}.h2{fill:#2a3f7c}.h3{fill:#4061c4}.h4{fill:#6d8cf5}.h5{fill:#a9bdfb}
+.hl{fill:#e7e9ec}.hd{fill:#0c0d0f}
+}
+</style><rect width="680" height="400" class="bg"/><g transform="translate(16 16)"><rect x="0" y="0" width="648" height="368" rx="8" class="sf" /><rect x="1" y="1" width="646" height="366" rx="8" class="lns" stroke-width="2"/><line x1="1" y1="44" x2="647" y2="44" class="ln" stroke-width="2" />
+	<circle cx="28" cy="22" r="6" class="wf" /><circle cx="50" cy="22" r="6" class="wf" /><circle cx="72" cy="22" r="6" class="wf" /><text x="324" y="28" font-size="15" class="mu m" text-anchor="middle">zsh</text><text x="28" y="88" font-size="18" class="ink m" xml:space="preserve">$ forge deploy</text><text x="28" y="120" font-size="18" class="ink m" xml:space="preserve">Error: E_CFG_401</text><text x="28" y="152" font-size="18" class="mu m" xml:space="preserve">  at resolveEnv (cli.js:4412)</text><text x="28" y="184" font-size="18" class="mu m" xml:space="preserve">  at async deploy (cli.js:1190)</text><text x="28" y="216" font-size="18" class="ink2 m" xml:space="preserve"></text><text x="28" y="248" font-size="18" class="ink2 m" xml:space="preserve"></text><text x="28" y="280" font-size="18" class="ink2 m" xml:space="preserve"></text><text x="28" y="312" font-size="18" class="mu m" xml:space="preserve">BEFORE</text></g></svg>

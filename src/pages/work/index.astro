@@ -1,41 +1,70 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../lib/projects';
 
 const projects = await getProjects();
-const disciplines = [...new Set(projects.flatMap((p) => p.data.disciplines))].sort();
+const tagCounts = Object.entries(
+	projects.flatMap((p) => p.data.tags).reduce<Record<string, number>>((acc, t) => ((acc[t] = (acc[t] ?? 0) + 1), acc), {}),
+).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
-<Layout title="Work" description="Selected UI/UX, branding and graphic design projects.">
-	<section class="container intro">
-		<p class="eyebrow">Index — {projects.length} projects</p>
-		<h1 class="h1">Work</h1>
-		<p class="lead">Interfaces, identities and print. Each project is a story about a problem worth solving.</p>
+<Layout title="Work" description="Index of UX research and product design case studies.">
+	<section class="page head">
+		<h1 class="title">Work</h1>
+		<p class="lead">Case studies in UX research, information architecture and product design — mostly developer tools and data-heavy products.</p>
 
-		<div class="filters" role="group" aria-label="Filter by discipline">
-			<button class="filter" aria-pressed="true" data-filter="all">All</button>
+		<div class="filters" role="group" aria-label="Filter by type">
+			<button class="btn" aria-pressed="true" data-filter="all">all <span class="count">{projects.length}</span></button>
 			{
-				disciplines.map((d) => (
-					<button class="filter" aria-pressed="false" data-filter={d}>
-						{d}
+				tagCounts.map(([tag, count]) => (
+					<button class="btn" aria-pressed="false" data-filter={tag}>
+						{tag} <span class="count">{count}</span>
 					</button>
 				))
 			}
 		</div>
 	</section>
 
-	<section class="container">
-		<div class="grid" id="work-grid">
-			{projects.map((project, i) => <ProjectCard project={project} index={i} />)}
-		</div>
-		<p class="empty muted" hidden>No projects in this category yet.</p>
+	<section class="page">
+		<table class="index">
+			<thead>
+				<tr>
+					<th scope="col" class="c-year">Year</th>
+					<th scope="col">Case study</th>
+					<th scope="col" class="c-methods">Methods</th>
+					<th scope="col" class="c-role">Role</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					projects.map((p) => (
+						<tr data-tags={p.data.tags.join('|')}>
+							<td class="c-year mono muted">{p.data.date.getFullYear()}</td>
+							<td>
+								<a href={`/work/${p.id}`} class="index__title">
+									{p.data.title}
+								</a>
+								<p class="index__summary muted">{p.data.summary}</p>
+								<ul class="tags index__tags">
+									{p.data.tags.map((t) => (
+										<li class="tag">{t}</li>
+									))}
+								</ul>
+							</td>
+							<td class="c-methods">{p.data.methods.join(', ') || '—'}</td>
+							<td class="c-role">{p.data.role ?? '—'}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+		<p class="empty muted mono" hidden>No case studies match this filter.</p>
 	</section>
 </Layout>
 
 <script>
-	const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
-	const cards = document.querySelectorAll<HTMLElement>('#work-grid > [data-disciplines]');
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.filters .btn');
+	const rows = document.querySelectorAll<HTMLTableRowElement>('.index tbody tr');
 	const empty = document.querySelector<HTMLElement>('.empty');
 
 	buttons.forEach((btn) =>
@@ -43,9 +72,9 @@ const disciplines = [...new Set(projects.flatMap((p) => p.data.disciplines))].so
 			const filter = btn.dataset.filter!;
 			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 			let shown = 0;
-			cards.forEach((card) => {
-				const match = filter === 'all' || card.dataset.disciplines!.split('|').includes(filter);
-				card.hidden = !match;
+			rows.forEach((row) => {
+				const match = filter === 'all' || row.dataset.tags!.split('|').includes(filter);
+				row.hidden = !match;
 				if (match) shown++;
 			});
 			if (empty) empty.hidden = shown > 0;
@@ -54,49 +83,74 @@ const disciplines = [...new Set(projects.flatMap((p) => p.data.disciplines))].so
 </script>
 
 <style>
-	.intro {
-		padding-block: var(--space-9) var(--space-7);
+	.head {
+		padding-block: var(--space-8) var(--space-5);
 	}
-	.intro .h1 {
+	.head .lead {
 		margin-top: var(--space-3);
-	}
-	.intro .lead {
-		margin-top: var(--space-4);
 	}
 	.filters {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
-		margin-top: var(--space-7);
+		margin-top: var(--space-6);
 	}
-	.filter {
-		padding: 0.5em 1.1em;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-pill);
-		background: transparent;
-		font-size: var(--step--1);
-		cursor: pointer;
-		transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+	.index {
+		width: 100%;
+		font-size: var(--text-sm);
 	}
-	.filter:hover {
-		border-color: var(--color-ink);
+	.index th {
+		padding: var(--space-2) var(--space-4) var(--space-2) 0;
+		border-bottom: 1px solid var(--color-line-strong);
+		text-align: left;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 400;
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-caps);
+		color: var(--color-muted);
 	}
-	.filter[aria-pressed='true'] {
-		background: var(--color-ink);
-		border-color: var(--color-ink);
-		color: var(--color-bg);
+	.index td {
+		padding: var(--space-4) var(--space-4) var(--space-4) 0;
+		border-bottom: var(--border);
+		vertical-align: top;
+		color: var(--color-ink-2);
 	}
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--space-8) var(--grid-gap);
-	}
-	.grid > [hidden] {
+	.index tr[hidden] {
 		display: none;
 	}
-	@media (max-width: 860px) {
-		.grid {
-			grid-template-columns: 1fr;
+	.c-year {
+		width: 4.5rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.c-methods {
+		width: 24%;
+	}
+	.c-role {
+		width: 16%;
+	}
+	.index__title {
+		font-size: var(--text-base);
+		font-weight: 600;
+		color: var(--color-ink);
+	}
+	.index__title:hover {
+		color: var(--color-accent);
+	}
+	.index__summary {
+		margin-top: var(--space-1);
+		max-width: 56ch;
+	}
+	.index__tags {
+		margin-top: var(--space-2);
+	}
+	.empty {
+		padding-block: var(--space-5);
+	}
+	@media (max-width: 760px) {
+		.c-methods,
+		.c-role {
+			display: none;
 		}
 	}
 </style>

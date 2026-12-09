@@ -1,0 +1,96 @@
+---
+interface Props {
+	items: { slug: string; text: string; depth: number }[];
+	numbered?: boolean;
+}
+const { items, numbered = false } = Astro.props;
+
+// Compute "1", "1.1" style numbers for report layouts
+let h2 = 0;
+let h3 = 0;
+const rows = items.map((item) => {
+	// depth 0 = un-numbered block (e.g. Abstract, Figures) rendered at top level
+	if (item.depth === 0) return { ...item, depth: 2, num: '' };
+	if (item.depth === 2) {
+		h2++;
+		h3 = 0;
+		return { ...item, num: `${h2}` };
+	}
+	h3++;
+	return { ...item, num: `${h2}.${h3}` };
+});
+---
+
+<nav class="toc" aria-label="On this page">
+	<p class="label">On this page</p>
+	<ol>
+		{
+			rows.map((item) => (
+				<li class:list={[`toc__d${item.depth}`]}>
+					<a href={`#${item.slug}`}>
+						{numbered && item.num && <span class="toc__num">{item.num}</span>}
+						{item.text}
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</nav>
+
+<script>
+	// Highlight the section currently in view
+	const links = new Map<string, HTMLAnchorElement>();
+	document.querySelectorAll<HTMLAnchorElement>('.toc a').forEach((a) => links.set(a.hash.slice(1), a));
+	const targets = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+
+	const setActive = (id: string) => {
+		links.forEach((a, key) => a.toggleAttribute('aria-current', key === id));
+	};
+	const io = new IntersectionObserver(
+		(entries) => {
+			const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+			if (visible[0]) setActive(visible[0].target.id);
+		},
+		{ rootMargin: '-10% 0px -75% 0px' },
+	);
+	targets.forEach((t) => io.observe(t));
+</script>
+
+<style>
+	.toc {
+		font-size: var(--text-sm);
+	}
+	ol {
+		margin-top: var(--space-3);
+		padding: 0;
+		list-style: none;
+		border-left: var(--border);
+	}
+	a {
+		display: block;
+		margin-left: -1px;
+		padding: 0.2rem 0 0.2rem var(--space-3);
+		border-left: 1px solid transparent;
+		color: var(--color-muted);
+		line-height: 1.4;
+		transition: color var(--duration);
+	}
+	.toc__d3 a {
+		padding-left: var(--space-5);
+		font-size: var(--text-xs);
+	}
+	a:hover {
+		color: var(--color-ink);
+	}
+	a[aria-current] {
+		border-left-color: var(--color-accent);
+		color: var(--color-ink);
+	}
+	.toc__num {
+		display: inline-block;
+		min-width: 2.2em;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--color-muted);
+	}
+</style>

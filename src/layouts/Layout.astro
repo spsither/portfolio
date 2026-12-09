@@ -7,12 +7,10 @@ import { site } from '../site';
 interface Props {
 	title?: string;
 	description?: string;
-	/** Optional accent colour override (used by project pages) */
-	accent?: string;
 }
 
-const { title, description = site.description, accent } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Product designer`;
 ---
 
 <!doctype html>
@@ -26,32 +24,13 @@ const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site
 		<meta name="description" content={description} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
 	</head>
-	<body style={accent ? `--color-accent: ${accent}` : undefined}>
+	<body>
 		<a href="#main" class="skip visually-hidden">Skip to content</a>
 		<Header />
 		<main id="main">
 			<slot />
 		</main>
 		<Footer />
-
-		<script>
-			// Fade elements in as they enter the viewport
-			const io = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						if (entry.isIntersecting) {
-							entry.target.classList.add('is-visible');
-							io.unobserve(entry.target);
-						}
-					}
-				},
-				{ rootMargin: '0px 0px -10% 0px' },
-			);
-			document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-		</script>
 	</body>
 </html>

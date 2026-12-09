@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif"><style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}
-  .t{animation:slide 6s linear infinite}
-  .t2{animation:slide2 6s linear infinite}
-  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-800px)}}
-  @keyframes slide2{from{transform:translateX(-800px)}to{transform:translateX(0)}}</style>
-  <rect x="0" y="0" width="800" height="800" rx="0" fill="#0b0b0b" />
-  <g class="t"><text y="190" font-size="130" font-weight="900" fill="none" stroke="#f4f1ea" stroke-width="1.5" letter-spacing="-4">TYPE IN MOTION · TYPE IN MOTION · TYPE IN MOTION ·</text></g><g class="t2"><text y="320" font-size="130" font-weight="900" fill="none" stroke="#f4f1ea" stroke-width="1.5" letter-spacing="-4">TYPE IN MOTION · TYPE IN MOTION · TYPE IN MOTION ·</text></g><g class="t"><text y="450" font-size="130" font-weight="900" fill="#f5b700" stroke="#f4f1ea" stroke-width="0" letter-spacing="-4">TYPE IN MOTION · TYPE IN MOTION · TYPE IN MOTION ·</text></g><g class="t2"><text y="580" font-size="130" font-weight="900" fill="none" stroke="#f4f1ea" stroke-width="1.5" letter-spacing="-4">TYPE IN MOTION · TYPE IN MOTION · TYPE IN MOTION ·</text></g><g class="t"><text y="710" font-size="130" font-weight="900" fill="none" stroke="#f4f1ea" stroke-width="1.5" letter-spacing="-4">TYPE IN MOTION · TYPE IN MOTION · TYPE IN MOTION ·</text></g></svg>

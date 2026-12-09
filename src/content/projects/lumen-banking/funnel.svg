@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="620" viewBox="0 0 1360 620"><style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.bg{fill:#ffffff}.sf{fill:#f6f7f8}.sf2{fill:#eef0f2}.wf{fill:#e3e5e8}
+.ink{fill:#16181d}.ink2{fill:#3b4048}.mu{fill:#687080}.sub{fill:#838b96}.ac{fill:#2f5bea}.acsoft{fill:#2f5bea;fill-opacity:.1}
+.ln{stroke:#e3e5e8;fill:none}.lns{stroke:#c9cdd2;fill:none}.lni{stroke:#16181d;fill:none}.lnm{stroke:#838b96;fill:none}.lna{stroke:#2f5bea;fill:none}
+.inv{fill:#ffffff}
+.h0{fill:#eef2fd}.h1{fill:#c9d5fb}.h2{fill:#94acf6}.h3{fill:#5b80ef}.h4{fill:#2f5bea}.h5{fill:#1d3fb0}
+.hl{fill:#16181d}.hd{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0c0d0f}.sf{fill:#131518}.sf2{fill:#1a1d21}.wf{fill:#24272c}
+.ink{fill:#e7e9ec}.ink2{fill:#b8bdc5}.mu{fill:#8a919c}.sub{fill:#6b7280}.ac{fill:#6d8cf5}.acsoft{fill:#6d8cf5;fill-opacity:.14}
+.ln{stroke:#24272c}.lns{stroke:#353a41}.lni{stroke:#e7e9ec}.lnm{stroke:#6b7280}.lna{stroke:#6d8cf5}
+.inv{fill:#0c0d0f}
+.h0{fill:#161b29}.h1{fill:#1d2a4f}.h2{fill:#2a3f7c}.h3{fill:#4061c4}.h4{fill:#6d8cf5}.h5{fill:#a9bdfb}
+.hl{fill:#e7e9ec}.hd{fill:#0c0d0f}
+}
+</style><rect width="1360" height="620" class="bg"/><text x="40" y="56" font-size="26" class="ink" font-weight="600">Share of starters reaching each milestone</text>
+	<text x="40" y="90" font-size="20" class="mu" >Before: n = 18,204 starts (Mar).  After: n = 17,881 starts (Jun).</text>
+	<text x="1320" y="56" font-size="18" class="mu m" text-anchor="end" letter-spacing="2">SAMPLE DATA</text>
+	<circle cx="48" cy="130" r="8" class="sub" /><text x="64" y="137" font-size="20" class="ink2" >Before</text><circle cx="170" cy="130" r="8" class="ac" /><text x="186" y="137" font-size="20" class="ink2" >After</text><line x1="340" y1="170" x2="340" y2="560" class="ln" stroke-width="1.5" /><text x="340" y="590" font-size="18" class="mu m" text-anchor="middle">0%</text><line x1="560" y1="170" x2="560" y2="560" class="ln" stroke-width="1.5" /><text x="560" y="590" font-size="18" class="mu m" text-anchor="middle">25%</text><line x1="780" y1="170" x2="780" y2="560" class="ln" stroke-width="1.5" /><text x="780" y="590" font-size="18" class="mu m" text-anchor="middle">50%</text><line x1="1000" y1="170" x2="1000" y2="560" class="ln" stroke-width="1.5" /><text x="1000" y="590" font-size="18" class="mu m" text-anchor="middle">75%</text><line x1="1220" y1="170" x2="1220" y2="560" class="ln" stroke-width="1.5" /><text x="1220" y="590" font-size="18" class="mu m" text-anchor="middle">100%</text><text x="40" y="222" font-size="22" class="ink2" >Started sign-up</text><path d="M340 190h876.0000000000001a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-876.0000000000001z" class="sub"/><path d="M340 220h876.0000000000001a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-876.0000000000001z" class="ac"/><text x="1232" y="240" font-size="20" class="ink m" font-weight="600">100%</text><text x="40" y="316" font-size="22" class="ink2" >Account created</text><path d="M340 284h682.4000000000001a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-682.4000000000001z" class="sub"/><path d="M340 314h805.6a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-805.6z" class="ac"/><text x="1161.6" y="334" font-size="20" class="ink m" font-weight="600">92%</text><text x="40" y="410" font-size="22" class="ink2" >Identity verified</text><path d="M340 378h409.6a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-409.6z" class="sub"/><path d="M340 408h708.8000000000001a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-708.8000000000001z" class="ac"/><text x="1064.8000000000002" y="428" font-size="20" class="ink m" font-weight="600">81%</text><text x="40" y="504" font-size="22" class="ink2" >Reached home screen</text><path d="M340 472h356.8a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-356.8z" class="sub"/><path d="M340 502h638.4000000000001a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-638.4000000000001z" class="ac"/><text x="994.4000000000001" y="522" font-size="20" class="ink m" font-weight="600">73%</text><text x="712.8" y="492" font-size="20" class="mu m" >41%</text><line x1="340" y1="170" x2="340" y2="560" class="lns" stroke-width="2" /></svg>

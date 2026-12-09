@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Metrics from '../../components/Metrics.astro';
-import Palette from '../../components/Palette.astro';
 import Gallery from '../../components/Gallery.astro';
 import MediaEmbed from '../../components/MediaEmbed.astro';
+import Toc from '../../components/Toc.astro';
 import { getProjects } from '../../lib/projects';
 import '../../styles/prose.css';
 
@@ -13,235 +13,290 @@ export async function getStaticPaths() {
 	const projects = await getProjects();
 	return projects.map((project, i) => ({
 		params: { id: project.id },
-		props: { project, next: projects[(i + 1) % projects.length] },
+		props: {
+			project,
+			prev: projects[i - 1],
+			next: projects[i + 1],
+		},
 	}));
 }
 
-const { project, next } = Astro.props;
-const { Content } = await render(project);
+const { project, prev, next } = Astro.props;
+const { Content, headings } = await render(project);
 const d = project.data;
 
+const isReport = d.layout === 'report';
+const isArtifacts = d.layout === 'artifacts';
+const hasMedia = Boolean(d.video || d.embed);
+
 const meta = [
-	{ label: 'Client', value: d.client },
 	{ label: 'Role', value: d.role },
+	{ label: 'Team', value: d.team },
 	{ label: 'Timeline', value: d.timeline },
+	{ label: 'Year', value: String(d.date.getFullYear()) },
+	{ label: 'Methods', value: d.methods.join(', ') },
 	{ label: 'Tools', value: d.tools.join(', ') },
 ].filter((m) => m.value);
+
+// Table of contents: fixed blocks + markdown headings, in page order
+const toc = [
+	...(d.tldr.length ? [{ slug: 'summary', text: isReport ? 'Abstract' : 'Summary', depth: 2, fixed: true }] : []),
+	...(d.metrics.length ? [{ slug: 'outcomes', text: 'Outcomes', depth: 2, fixed: true }] : []),
+	...(isArtifacts && d.gallery.length ? [{ slug: 'artifacts', text: 'Artifacts', depth: 2, fixed: true }] : []),
+	...headings.filter((h) => h.depth <= 3).map((h) => ({ ...h, fixed: false })),
+	...(!isArtifacts && d.gallery.length ? [{ slug: 'figures', text: 'Figures', depth: 2, fixed: true }] : []),
+];
+// Numbered TOC only numbers the markdown sections, matching the CSS counters in the body
+const tocItems = toc.map((t) => ({ slug: t.slug, text: t.text, depth: t.fixed && isReport ? 0 : t.depth }));
 ---
 
-<Layout title={d.title} description={d.summary} accent={d.accent}>
-	<article class:list={['project', `project--${d.layout}`]}>
-		<!-- Header -->
-		<header class="container project__header">
-			<a href="/work" class="back link muted">← All work</a>
-			<p class="eyebrow project__eyebrow">{d.disciplines.join(' · ')} — {d.date.getFullYear()}</p>
-			<h1 class="h1 project__title">{d.title}</h1>
+<Layout title={d.title} description={d.summary}>
+	<article class="article page">
+		<header class="head">
+			<nav class="crumbs mono" aria-label="Breadcrumb">
+				<a href="/work">work</a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">{project.id}</span>
+			</nav>
+			<h1 class="title">{d.title}</h1>
 			<p class="lead">{d.summary}</p>
-			{
-				meta.length > 0 && (
-					<dl class="meta">
-						{meta.map((m) => (
-							<div>
-								<dt class="eyebrow">{m.label}</dt>
-								<dd>{m.value}</dd>
-							</div>
-						))}
-					</dl>
-				)
-			}
+			<ul class="tags head__tags">{d.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+
+			<dl class="meta">
+				{
+					meta.map((m) => (
+						<div class="meta__row">
+							<dt class="label">{m.label}</dt>
+							<dd>{m.value}</dd>
+						</div>
+					))
+				}
+				{
+					d.links.length > 0 && (
+						<div class="meta__row">
+							<dt class="label">Links</dt>
+							<dd class="meta__links">
+								{d.links.map((l) => (
+									<a class="link" href={l.href} target="_blank" rel="noopener noreferrer">
+										{l.label} ↗
+									</a>
+								))}
+							</dd>
+						</div>
+					)
+				}
+			</dl>
 		</header>
 
-		<!-- Cover -->
-		<div class:list={['project__cover', d.layout === 'showcase' ? 'bleed' : 'container']}>
-			<div class="cover-frame">
-				<Image src={d.cover} alt={d.coverAlt} widths={[800, 1200, 1800, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+		<div class="body">
+			<aside class="body__toc">
+				<Toc items={tocItems} numbered={isReport} />
+			</aside>
+
+			<div class="body__main">
+				{
+					!isArtifacts && (
+						<figure class="figure cover">
+							<div class="figure__frame">
+								<Image src={d.cover} alt={d.coverAlt} widths={[800, 1200, 1680]} sizes="(min-width: 1080px) 840px, 100vw" loading="eager" />
+							</div>
+							<figcaption class="figure__caption">{d.coverCaption ?? d.coverAlt}</figcaption>
+						</figure>
+					)
+				}
+
+				{
+					d.tldr.length > 0 && (
+						<section id="summary" class="block summary" aria-labelledby="summary-h">
+							<h2 id="summary-h" class="label">
+								{isReport ? 'Abstract' : 'Summary'}
+							</h2>
+							<ul>
+								{d.tldr.map((line) => (
+									<li>{line}</li>
+								))}
+							</ul>
+						</section>
+					)
+				}
+
+				{
+					d.metrics.length > 0 && (
+						<section id="outcomes" class="block" aria-labelledby="outcomes-h">
+							<h2 id="outcomes-h" class="label block__label">Outcomes</h2>
+							<Metrics items={d.metrics} />
+						</section>
+					)
+				}
+
+				{
+					isArtifacts && d.gallery.length > 0 && (
+						<section id="artifacts" class="block" aria-labelledby="artifacts-h">
+							<h2 id="artifacts-h" class="label block__label">Artifacts</h2>
+							<Gallery items={d.gallery} />
+						</section>
+					)
+				}
+
+				<div class:list={['prose', 'block', { 'prose--numbered': isReport }]}>
+					<Content />
+				</div>
+
+				{
+					hasMedia && (
+						<div class="block">
+							<MediaEmbed video={d.video} embed={d.embed} />
+						</div>
+					)
+				}
+
+				{
+					!isArtifacts && d.gallery.length > 0 && (
+						<section id="figures" class="block" aria-labelledby="figures-h">
+							<h2 id="figures-h" class="label block__label">Figures</h2>
+							<Gallery items={d.gallery} />
+						</section>
+					)
+				}
 			</div>
 		</div>
-
-		{
-			d.layout === 'case-study' && (
-				<>
-					<div class="container block">
-						<Metrics items={d.metrics} />
-					</div>
-					<div class="container block">
-						<div class="prose">
-							<Content />
-						</div>
-					</div>
-					{(d.video || d.embed) && (
-						<div class="container block">
-							<MediaEmbed video={d.video} embed={d.embed} />
-						</div>
-					)}
-					<div class="container block">
-						<Gallery items={d.gallery} />
-					</div>
-				</>
-			)
-		}
-
-		{
-			d.layout === 'showcase' && (
-				<>
-					<div class="container block">
-						<Palette colors={d.palette} />
-					</div>
-					<div class="container block">
-						<Gallery items={d.gallery} />
-					</div>
-					{(d.video || d.embed) && (
-						<div class="container block">
-							<MediaEmbed video={d.video} embed={d.embed} />
-						</div>
-					)}
-					<div class="container block">
-						<div class="prose">
-							<Content />
-						</div>
-					</div>
-					<div class="container block">
-						<Metrics items={d.metrics} />
-					</div>
-				</>
-			)
-		}
-
-		{
-			d.layout === 'gallery' && (
-				<>
-					<div class="container block">
-						<Gallery items={d.gallery} variant="masonry" />
-					</div>
-					{(d.video || d.embed) && (
-						<div class="container block">
-							<MediaEmbed video={d.video} embed={d.embed} />
-						</div>
-					)}
-					<div class="container block">
-						<div class="prose">
-							<Content />
-						</div>
-					</div>
-				</>
-			)
-		}
 	</article>
 
-	<!-- Next project -->
-	{
-		next && next.id !== project.id && (
-			<nav class="container next" aria-label="Next project">
-				<a href={`/work/${next.id}`} class="next__link" style={`--next-accent: ${next.data.accent}`}>
-					<span class="eyebrow">Next project</span>
-					<span class="h2 next__title">
-						{next.data.title} <span aria-hidden="true">→</span>
-					</span>
-					<div class="next__thumb">
-						<Image src={next.data.cover} alt="" widths={[400, 800]} sizes="320px" />
-					</div>
+	<nav class="page pager mono" aria-label="More case studies">
+		{
+			prev ? (
+				<a href={`/work/${prev.id}`} class="pager__link">
+					<span class="muted">← newer</span>
+					<span>{prev.data.title}</span>
 				</a>
-			</nav>
-		)
-	}
+			) : (
+				<span />
+			)
+		}
+		{
+			next && (
+				<a href={`/work/${next.id}`} class="pager__link pager__link--next">
+					<span class="muted">older →</span>
+					<span>{next.data.title}</span>
+				</a>
+			)
+		}
+	</nav>
 </Layout>
 
 <style>
-	.project__header {
-		padding-block: var(--space-7) var(--space-7);
+	.head {
+		padding-block: var(--space-7) var(--space-6);
+		border-bottom: var(--border);
 	}
-	.back {
-		display: inline-block;
-		margin-bottom: var(--space-7);
-		font-size: var(--step--1);
+	.crumbs {
+		display: flex;
+		gap: var(--space-2);
+		margin-bottom: var(--space-5);
+		color: var(--color-muted);
 	}
-	.project__eyebrow {
+	.crumbs a:hover {
 		color: var(--color-accent);
 	}
-	.project__title {
-		margin-top: var(--space-3);
-		max-width: 20ch;
+	.crumbs [aria-current] {
+		color: var(--color-ink);
 	}
-	.project__header .lead {
+	.head .lead {
+		margin-top: var(--space-3);
+	}
+	.head__tags {
 		margin-top: var(--space-4);
-		max-width: 56ch;
 	}
 	.meta {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-		gap: var(--space-5);
-		margin-top: var(--space-7);
-		padding-top: var(--space-5);
-		border-top: 1px solid var(--color-line);
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: var(--space-4) var(--space-5);
+		margin-top: var(--space-6);
+		font-size: var(--text-sm);
 	}
-	.meta dd {
+	.meta__row dd {
 		margin-top: var(--space-1);
-		font-size: var(--step--1);
+		color: var(--color-ink-2);
+	}
+	.meta__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
 	}
 
-	.cover-frame {
-		overflow: hidden;
-		border-radius: var(--radius-lg);
-		background: var(--color-surface-2);
+	.body {
+		display: grid;
+		grid-template-columns: var(--width-toc) minmax(0, 1fr);
+		gap: var(--space-7);
+		padding-top: var(--space-6);
 	}
-	.cover-frame img {
-		width: 100%;
-		height: auto;
+	.body__toc {
+		position: relative;
 	}
-	.bleed .cover-frame {
-		border-radius: 0;
+	.body__toc > :global(*) {
+		position: sticky;
+		top: calc(var(--header-h) + var(--space-5));
 	}
-	.bleed .cover-frame img {
-		max-height: 88vh;
-		object-fit: cover;
+	.body__main {
+		min-width: 0;
+	}
+	@media (max-width: 900px) {
+		.body {
+			grid-template-columns: 1fr;
+			gap: var(--space-5);
+		}
+		.body__toc {
+			display: none;
+		}
 	}
 
 	.block {
-		margin-top: var(--space-9);
+		margin-top: var(--space-7);
 	}
-	.project--gallery .block:first-of-type {
+	.cover + .block {
 		margin-top: var(--space-6);
 	}
-	/* The gallery layout leads with the work — hide the duplicate cover */
-	.project--gallery .project__cover {
-		display: none;
+	.block__label {
+		padding-bottom: var(--space-2);
+		margin-bottom: var(--space-3);
+	}
+	.summary {
+		padding: var(--space-4) var(--space-5);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		max-width: var(--width-text);
+	}
+	.summary ul {
+		margin-top: var(--space-2);
+		padding-left: 1.2em;
+		color: var(--color-ink);
+	}
+	.summary li + li {
+		margin-top: var(--space-1);
+	}
+	.summary li::marker {
+		color: var(--color-muted);
 	}
 
-	.next {
-		margin-top: var(--space-10);
-	}
-	.next__link {
-		position: relative;
+	.pager {
 		display: grid;
-		gap: var(--space-3);
-		padding-block: var(--space-7);
-		border-top: 1px solid var(--color-line);
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-4);
+		margin-top: var(--space-8);
 	}
-	.next__title {
-		transition: color var(--duration-base);
+	.pager__link {
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-4);
+		border: var(--border);
+		border-radius: var(--radius);
+		transition: border-color var(--duration);
 	}
-	.next__link:hover .next__title {
-		color: var(--next-accent);
+	.pager__link:hover {
+		border-color: var(--color-accent);
 	}
-	.next__thumb {
-		position: absolute;
-		right: 0;
-		top: 50%;
-		width: min(320px, 30vw);
-		overflow: hidden;
-		border-radius: var(--radius-md);
-		opacity: 0;
-		transform: translateY(-40%) rotate(-3deg) scale(0.92);
-		transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
-		pointer-events: none;
-	}
-	.next__link:hover .next__thumb {
-		opacity: 1;
-		transform: translateY(-50%) rotate(-2deg);
-	}
-	@media (hover: none) {
-		.next__thumb {
-			display: none;
-		}
+	.pager__link--next {
+		text-align: right;
 	}
 </style>

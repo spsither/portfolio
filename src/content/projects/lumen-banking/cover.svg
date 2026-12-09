@@ -1,38 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="0" y="0" width="1600" height="1000" rx="0" fill="#e9ecff" />
-  <circle cx="1350" cy="120" r="380" fill="#3b5bfd" opacity=".08"/><circle cx="200" cy="900" r="300" fill="#2ec4a6" opacity=".08"/>
-  <g transform="translate(330 170) scale(1.05)">
-    <rect x="0" y="0" width="300" height="620" rx="46" fill="#0d1033"/>
-    <rect x="10" y="10" width="280" height="600" rx="38" fill="#fff"/>
-    <rect x="115" y="22" width="70" height="20" rx="10" fill="#0d1033"/>
-    <g transform="translate(10 10)"><clipPath id="c330170"><rect width="280" height="600" rx="38"/></clipPath><g clip-path="url(#c330170)"><rect x="0" y="0" width="280" height="600" rx="0" fill="#fff" />
-  <text x="24" y="80" font-size="24" fill="#0d1033" font-weight="700" >Insights</text><text x="24" y="104" font-size="12" fill="#6b6f94" font-weight="400" >November spending</text>
-  <circle cx="140" cy="230" r="90" fill="none" stroke="#eef0ff" stroke-width="26"/>
-  <circle cx="140" cy="230" r="90" fill="none" stroke="#3b5bfd" stroke-width="26" stroke-dasharray="250 566" transform="rotate(-90 140 230)" stroke-linecap="round"/>
-  <circle cx="140" cy="230" r="90" fill="none" stroke="#2ec4a6" stroke-width="26" stroke-dasharray="130 566" stroke-dashoffset="-262" transform="rotate(-90 140 230)" stroke-linecap="round"/>
-  <circle cx="140" cy="230" r="90" fill="none" stroke="#ffb547" stroke-width="26" stroke-dasharray="80 566" stroke-dashoffset="-404" transform="rotate(-90 140 230)" stroke-linecap="round"/>
-  <text x="140" y="226" font-size="26" fill="#0d1033" font-weight="700" text-anchor="middle">$2,318</text><text x="140" y="248" font-size="11" fill="#2ec4a6" font-weight="600" text-anchor="middle">-12% vs Oct</text>
-  <rect x="24" y="360" width="232" height="46" rx="14" fill="#f5f6ff" /><circle cx="46" cy="383" r="6" fill="#3b5bfd"/><text x="62" y="388" font-size="13" fill="#0d1033" font-weight="500" >Food &amp; drink</text><text x="240" y="388" font-size="13" fill="#0d1033" font-weight="600" text-anchor="end">$1,020</text><rect x="24" y="418" width="232" height="46" rx="14" fill="#f5f6ff" /><circle cx="46" cy="441" r="6" fill="#2ec4a6"/><text x="62" y="446" font-size="13" fill="#0d1033" font-weight="500" >Transport</text><text x="240" y="446" font-size="13" fill="#0d1033" font-weight="600" text-anchor="end">$540</text><rect x="24" y="476" width="232" height="46" rx="14" fill="#f5f6ff" /><circle cx="46" cy="499" r="6" fill="#ffb547"/><text x="62" y="504" font-size="13" fill="#0d1033" font-weight="500" >Bills</text><text x="240" y="504" font-size="13" fill="#0d1033" font-weight="600" text-anchor="end">$330</text></g></g>
-  </g><g transform="translate(650 110) scale(1.15)">
-    <rect x="0" y="0" width="300" height="620" rx="46" fill="#0d1033"/>
-    <rect x="10" y="10" width="280" height="600" rx="38" fill="#fff"/>
-    <rect x="115" y="22" width="70" height="20" rx="10" fill="#0d1033"/>
-    <g transform="translate(10 10)"><clipPath id="c650110"><rect width="280" height="600" rx="38"/></clipPath><g clip-path="url(#c650110)"><rect x="0" y="0" width="280" height="600" rx="0" fill="#f5f6ff" />
-  <text x="24" y="80" font-size="14" fill="#6b6f94" font-weight="400" >Good morning, Ava</text>
-  <text x="24" y="118" font-size="32" fill="#0d1033" font-weight="700" >$12,480.20</text>
-  <rect x="24" y="140" width="232" height="150" rx="22" fill="#3b5bfd" />
-  <text x="44" y="180" font-size="13" fill="#c9d2ff" font-weight="400" >Lumen Debit</text><text x="44" y="262" font-size="16" fill="#fff" font-weight="600" >•••• 4021</text>
-  <circle cx="220" cy="172" r="14" fill="#fff" opacity=".35"/><circle cx="236" cy="172" r="14" fill="#fff" opacity=".6"/>
-  <rect x="24" y="312" width="48" height="48" rx="16" fill="#dfe4ff" /><text x="48" y="378" font-size="10" fill="#6b6f94" font-weight="400" text-anchor="middle">Send</text><rect x="84" y="312" width="48" height="48" rx="16" fill="#dff7f1" /><text x="108" y="378" font-size="10" fill="#6b6f94" font-weight="400" text-anchor="middle">Request</text><rect x="144" y="312" width="48" height="48" rx="16" fill="#fff1d6" /><text x="168" y="378" font-size="10" fill="#6b6f94" font-weight="400" text-anchor="middle">Top up</text><rect x="204" y="312" width="48" height="48" rx="16" fill="#f0f0f5" /><text x="228" y="378" font-size="10" fill="#6b6f94" font-weight="400" text-anchor="middle">More</text>
-  <text x="24" y="420" font-size="15" fill="#0d1033" font-weight="600" >Recent</text>
-  <circle cx="44" cy="452" r="16" fill="#dfe4ff"/><text x="70" y="457" font-size="13" fill="#0d1033" font-weight="500" >Blue Bottle</text><text x="256" y="457" font-size="13" fill="#0d1033" font-weight="600" text-anchor="end">-$6.50</text><circle cx="44" cy="494" r="16" fill="#dff7f1"/><text x="70" y="499" font-size="13" fill="#0d1033" font-weight="500" >Salary</text><text x="256" y="499" font-size="13" fill="#2ec4a6" font-weight="600" text-anchor="end">+$4,200</text><circle cx="44" cy="536" r="16" fill="#ffe3e3"/><text x="70" y="541" font-size="13" fill="#0d1033" font-weight="500" >Spotify</text><text x="256" y="541" font-size="13" fill="#0d1033" font-weight="600" text-anchor="end">-$11.99</text><circle cx="44" cy="578" r="16" fill="#f0f0f5"/><text x="70" y="583" font-size="13" fill="#0d1033" font-weight="500" >Uber</text><text x="256" y="583" font-size="13" fill="#0d1033" font-weight="600" text-anchor="end">-$18.20</text></g></g>
-  </g><g transform="translate(1000 170) scale(1.05)">
-    <rect x="0" y="0" width="300" height="620" rx="46" fill="#0d1033"/>
-    <rect x="10" y="10" width="280" height="600" rx="38" fill="#fff"/>
-    <rect x="115" y="22" width="70" height="20" rx="10" fill="#0d1033"/>
-    <g transform="translate(10 10)"><clipPath id="c1000170"><rect width="280" height="600" rx="38"/></clipPath><g clip-path="url(#c1000170)"><rect x="0" y="0" width="280" height="600" rx="0" fill="#3b5bfd" />
-  <text x="24" y="80" font-size="13" fill="#c9d2ff" font-weight="400" >Send to</text><text x="24" y="108" font-size="22" fill="#fff" font-weight="700" >Marcus Lee</text>
-  <text x="140" y="230" font-size="64" fill="#fff" font-weight="700" text-anchor="middle">$240</text>
-  <rect x="90" y="250" width="100" height="26" rx="13" fill="#fff" opacity=".15"/><text x="140" y="268" font-size="12" fill="#fff" font-weight="500" text-anchor="middle">Dinner 🍜</text>
-  <text x="60" y="360" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">1</text><text x="140" y="360" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">2</text><text x="220" y="360" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">3</text><text x="60" y="412" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">4</text><text x="140" y="412" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">5</text><text x="220" y="412" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">6</text><text x="60" y="464" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">7</text><text x="140" y="464" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">8</text><text x="220" y="464" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">9</text><text x="60" y="516" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">.</text><text x="140" y="516" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">0</text><text x="220" y="516" font-size="22" fill="#fff" font-weight="500" text-anchor="middle">←</text>
-  <rect x="24" y="548" width="232" height="40" rx="20" fill="#fff" /><text x="140" y="573" font-size="14" fill="#3b5bfd" font-weight="600" text-anchor="middle">Slide to send →</text></g></g>
-  </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="820" viewBox="0 0 1360 820"><style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.bg{fill:#ffffff}.sf{fill:#f6f7f8}.sf2{fill:#eef0f2}.wf{fill:#e3e5e8}
+.ink{fill:#16181d}.ink2{fill:#3b4048}.mu{fill:#687080}.sub{fill:#838b96}.ac{fill:#2f5bea}.acsoft{fill:#2f5bea;fill-opacity:.1}
+.ln{stroke:#e3e5e8;fill:none}.lns{stroke:#c9cdd2;fill:none}.lni{stroke:#16181d;fill:none}.lnm{stroke:#838b96;fill:none}.lna{stroke:#2f5bea;fill:none}
+.inv{fill:#ffffff}
+.h0{fill:#eef2fd}.h1{fill:#c9d5fb}.h2{fill:#94acf6}.h3{fill:#5b80ef}.h4{fill:#2f5bea}.h5{fill:#1d3fb0}
+.hl{fill:#16181d}.hd{fill:#ffffff}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0c0d0f}.sf{fill:#131518}.sf2{fill:#1a1d21}.wf{fill:#24272c}
+.ink{fill:#e7e9ec}.ink2{fill:#b8bdc5}.mu{fill:#8a919c}.sub{fill:#6b7280}.ac{fill:#6d8cf5}.acsoft{fill:#6d8cf5;fill-opacity:.14}
+.ln{stroke:#24272c}.lns{stroke:#353a41}.lni{stroke:#e7e9ec}.lnm{stroke:#6b7280}.lna{stroke:#6d8cf5}
+.inv{fill:#0c0d0f}
+.h0{fill:#161b29}.h1{fill:#1d2a4f}.h2{fill:#2a3f7c}.h3{fill:#4061c4}.h4{fill:#6d8cf5}.h5{fill:#a9bdfb}
+.hl{fill:#e7e9ec}.hd{fill:#0c0d0f}
+}
+</style><rect width="1360" height="820" class="bg"/><rect x="1" y="1" width="1358" height="818" rx="0" class="sf" />
+	<g transform="translate(200 110) scale(0.98)">
+	<rect x="0" y="0" width="300" height="620" rx="40" class="bg" />
+	<rect x="0" y="0" width="300" height="620" rx="40" class="lns" stroke-width="3"/>
+	<clipPath id="c1"><rect x="12" y="12" width="276" height="596" rx="30"/></clipPath>
+	<g clip-path="url(#c1)"><g transform="translate(12 12)"><rect x="0" y="0" width="276" height="596" rx="0" class="bg" />
+	<text x="22" y="80" font-size="22" class="ink" font-weight="600">Create account</text><text x="22" y="106" font-size="14" class="mu m" >Step 1 of 3</text>
+	<rect x="22" y="120" width="232" height="4" rx="2" class="sf2" /><rect x="22" y="120" width="77" height="4" rx="2" class="ac" />
+	<text x="22" y="168" font-size="13" class="mu" >Phone number</text><rect x="22" y="176" width="232" height="40" rx="6" class="sf" /><text x="34" y="202" font-size="15" class="ink m" >+1 (555) 014-2290</text>
+	<rect x="22" y="240" width="232" height="40" rx="8" class="bg" /><rect x="22" y="240" width="232" height="40" rx="8" class="lns" stroke-width="2"/><text x="138" y="266" font-size="15" class="ink" text-anchor="middle">Use passkey</text>
+	<rect x="22" y="540" width="232" height="40" rx="8" class="ac" /><text x="138" y="566" font-size="15" class="inv" text-anchor="middle" font-weight="600">Send code</text></g></g>
+	</g><g transform="translate(533 110) scale(0.98)">
+	<rect x="0" y="0" width="300" height="620" rx="40" class="bg" />
+	<rect x="0" y="0" width="300" height="620" rx="40" class="lns" stroke-width="3"/>
+	<clipPath id="c2"><rect x="12" y="12" width="276" height="596" rx="30"/></clipPath>
+	<g clip-path="url(#c2)"><g transform="translate(12 12)"><rect x="0" y="0" width="276" height="596" rx="0" class="bg" />
+	<text x="22" y="80" font-size="22" class="ink" font-weight="600">Verify identity</text><text x="22" y="106" font-size="14" class="mu m" >Step 2 of 3</text>
+	<rect x="22" y="120" width="232" height="4" rx="2" class="sf2" /><rect x="22" y="120" width="155" height="4" rx="2" class="ac" />
+	<rect x="22" y="160" width="232" height="150" rx="12" class="sf" /><rect x="22" y="160" width="232" height="150" rx="12" class="lns" stroke-width="2" stroke-dasharray="8 6"/>
+	<text x="138" y="242" font-size="16" class="mu" text-anchor="middle">Scan ID</text>
+	<text x="22" y="352" font-size="13" class="mu" >Full name</text><rect x="22" y="360" width="232" height="30" rx="6" class="sf" /><rect x="32" y="371" width="120" height="9" rx="4" class="wf" /><text x="22" y="414" font-size="13" class="mu" >Date of birth</text><rect x="22" y="422" width="232" height="30" rx="6" class="sf" /><rect x="32" y="433" width="80" height="9" rx="4" class="wf" /><text x="22" y="476" font-size="13" class="mu" >Address</text><rect x="22" y="484" width="232" height="30" rx="6" class="sf" /><rect x="32" y="495" width="160" height="9" rx="4" class="wf" />
+	<rect x="22" y="540" width="232" height="40" rx="8" class="ac" /><text x="138" y="566" font-size="15" class="inv" text-anchor="middle" font-weight="600">Continue</text></g></g>
+	</g><g transform="translate(866 110) scale(0.98)">
+	<rect x="0" y="0" width="300" height="620" rx="40" class="bg" />
+	<rect x="0" y="0" width="300" height="620" rx="40" class="lns" stroke-width="3"/>
+	<clipPath id="c3"><rect x="12" y="12" width="276" height="596" rx="30"/></clipPath>
+	<g clip-path="url(#c3)"><g transform="translate(12 12)"><rect x="0" y="0" width="276" height="596" rx="0" class="bg" />
+	<rect x="22" y="56" width="110" height="12" rx="6" class="wf" /><text x="22" y="112" font-size="30" class="ink m" font-weight="600">$12,480.20</text>
+	<rect x="22" y="136" width="232" height="130" rx="14" class="sf2" /><rect x="40" y="230" width="90" height="12" rx="6" class="wf" />
+	<rect x="22" y="290" width="50" height="50" rx="12" class="sf2" /><rect x="82" y="290" width="50" height="50" rx="12" class="sf2" /><rect x="142" y="290" width="50" height="50" rx="12" class="sf2" /><rect x="202" y="290" width="50" height="50" rx="12" class="sf2" />
+	<text x="22" y="390" font-size="16" class="ink" font-weight="600">Recent</text>
+	<circle cx="42" cy="425" r="14" class="sf2" /><rect x="66" y="419" width="110" height="11" rx="5" class="wf" /><rect x="210" y="419" width="44" height="11" rx="5" class="wf" /><circle cx="42" cy="463" r="14" class="sf2" /><rect x="66" y="457" width="110" height="11" rx="5" class="wf" /><rect x="210" y="457" width="44" height="11" rx="5" class="wf" /><circle cx="42" cy="501" r="14" class="sf2" /><rect x="66" y="495" width="110" height="11" rx="5" class="wf" /><rect x="210" y="495" width="44" height="11" rx="5" class="wf" /><circle cx="42" cy="539" r="14" class="sf2" /><rect x="66" y="533" width="110" height="11" rx="5" class="wf" /><rect x="210" y="533" width="44" height="11" rx="5" class="wf" /><circle cx="42" cy="577" r="14" class="sf2" /><rect x="66" y="571" width="110" height="11" rx="5" class="wf" /><rect x="210" y="571" width="44" height="11" rx="5" class="wf" /></g></g>
+	</g>
+	<text x="200" y="80" font-size="20" class="mu m" >Redesigned onboarding · 3 of 4 steps shown</text></svg>
